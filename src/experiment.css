@@ -1,0 +1,105 @@
+.experimentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.experiment .labHead,
+.experimentLinks {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.experiment .labHead h1 {
+  font-size: clamp(23px, 3vw, 34px);
+  letter-spacing: normal;
+}
+.experiment .labPanel h2 {
+  font-size: 18px;
+}
+.experiment > p {
+  margin-top: 12px;
+  color: var(--dim);
+}
+.experiment .scoreTable > div {
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  align-items: center;
+  padding: 12px 0;
+}
+.experiment .scoreTable > div > *:last-child {
+  color: inherit;
+}
+.experiment .scoreTable > div > *:nth-child(2),
+.caseEvidence .rightAnswer {
+  color: var(--accent);
+}
+.caseEvidence .wrongAnswer {
+  color: var(--warn);
+}
+.takeaway,
+.titlePair {
+  background: var(--mint);
+  color: var(--accent);
+  padding: 16px;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+.caseEvidence .matrix {
+  margin: 16px 0;
+}
+.caseEvidence .matrix button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--base);
+  font-weight: bold;
+}
+.titlePair {
+  background: var(--base);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.titlePair > div + div {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--stroke);
+}
+.experiment pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--dim);
+  line-height: 1.75;
+}
+.experimentLinks a:not(.primary),
+.experimentLink {
+  color: var(--accent);
+}
+.heroContent .experimentLink {
+  font-size: 14px;
+  margin: 18px auto 0;
+  display: inline-flex;
+}
+.experimentLink svg {
+  width: 17px;
+}
+@media (max-width: 880px) {
+  .experimentGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .experimentGrid .labPanel {
+    margin-bottom: 0;
+  }
+  .experimentLinks {
+    margin-top: 20px;
+  }
+  .experiment .labHead h1 {
+    gap: 6px;
+  }
+}
+@media (max-width: 420px) {
+  .experiment .scoreTable > div {
+    grid-template-columns: 1.3fr repeat(3, 1fr);
+    font-size: 12px;
+    gap: 6px;
+  }
+  .experiment .labHead h1 {
+    font-size: 22px;
+  }
+}

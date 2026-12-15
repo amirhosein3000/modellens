@@ -1,0 +1,164 @@
+[
+  {
+    "id": "h01",
+    "left": "Xiaomi 14T Pro 12GB/512GB مشکی گلوبال",
+    "right": "شیائومی 14T Pro نسخه Global رم ۱۲ حافظه ۵۱۲ گیگ مشکی",
+    "expected": "match",
+    "reasonFa": "مدل و پسوند Pro، رم و حافظه در هر دو عنوان یکسان است؛ رنگ نادیده گرفته می‌شود.",
+    "reasonEn": "Both titles explicitly show the same 14T Pro model, RAM, and storage; color is ignored.",
+    "split": "holdout"
+  },
+  {
+    "id": "h02",
+    "left": "Samsung Galaxy Z Flip6 12GB 256GB موبایل",
+    "right": "گوشی سامسونگ Z Flip6 ظرفیت 512 گیگابایت رم 12",
+    "expected": "different",
+    "reasonFa": "مدل یکسان است اما حافظه ۲۵۶ و ۵۱۲ گیگابایت تعارض دارد.",
+    "reasonEn": "The model matches, but the stated 256 GB and 512 GB storage conflict.",
+    "split": "holdout"
+  },
+  {
+    "id": "h03",
+    "left": "گوشی موتورولا Edge 50 Fusion 8/256 آبی",
+    "right": "Motorola Edge 50 Fusion 256GB (RAM 8GB) رنگ سبز",
+    "expected": "match",
+    "reasonFa": "مدل و هر دو مشخصه رم ۸ و حافظه ۲۵۶ در دو طرف صریحاً برابرند.",
+    "reasonEn": "Both titles explicitly agree on Edge 50 Fusion, 8 GB RAM, and 256 GB storage.",
+    "split": "holdout"
+  },
+  {
+    "id": "h04",
+    "left": "گوشی Nothing Phone (2a) 8GB/128GB",
+    "right": "Nothing Phone (2a) قاب ژله‌ای شفاف",
+    "expected": "different",
+    "reasonFa": "عنوان دوم قابِ وسیله جانبی است، نه گوشی؛ حتی با مشخصات ناقص، نتیجه متفاوت است.",
+    "reasonEn": "The second title is a phone case accessory, not a handset, so it is different despite missing specs.",
+    "split": "holdout"
+  },
+  {
+    "id": "h05",
+    "left": "Honor 200 Pro 12GB/512GB نسخه گلوبال",
+    "right": "آنر 200 Pro رم 12 حافظه 512 گیگ Global",
+    "expected": "match",
+    "reasonFa": "مدل Pro و پسوند نسخه Global همراه رم و حافظه در هر دو عنوان یکسان است.",
+    "reasonEn": "The Pro model and Global variant, RAM, and storage are explicitly identical.",
+    "split": "holdout"
+  },
+  {
+    "id": "h06",
+    "left": "گوشی vivo V40 12/256GB دو سیم",
+    "right": "ویوو V40 حافظه 256 گیگابایت دو سیمکارت",
+    "expected": "review",
+    "reasonFa": "رم در عنوان دوم ذکر نشده است.",
+    "reasonEn": "The second title omits RAM.",
+    "split": "holdout"
+  },
+  {
+    "id": "h07",
+    "left": "Sony Xperia 10 VI 8GB / 128GB",
+    "right": "سونی Xperia 10 VI رم 8 حافظه 256 گیگ",
+    "expected": "different",
+    "reasonFa": "ظرفیت ذخیره‌سازی صریحاً ۱۲۸ در برابر ۲۵۶ است.",
+    "reasonEn": "The explicitly stated storage differs: 128 GB versus 256 GB.",
+    "split": "holdout"
+  },
+  {
+    "id": "h08",
+    "left": "Realme GT 6T 8GB 256GB Snapdragon",
+    "right": "ریلمی GT 6T 8 گیگ رم 256 گیگ حافظه",
+    "expected": "match",
+    "reasonFa": "مدل GT 6T و رم و حافظه در هر دو عنوان مشخص و یکسان‌اند.",
+    "reasonEn": "Both titles specify the same GT 6T model, 8 GB RAM, and 256 GB storage.",
+    "split": "holdout"
+  },
+  {
+    "id": "h09",
+    "left": "گوشی ASUS Zenfone 11 Ultra 16GB/512GB",
+    "right": "ASUS Zenfone 11 Ultra حافظه 512 گیگ",
+    "expected": "review",
+    "reasonFa": "عنوان دوم رم را ذکر نکرده؛ تکمیل مشخصات لازم برای تطبیق وجود ندارد.",
+    "reasonEn": "The second title omits RAM, so required matching specifications are incomplete.",
+    "split": "holdout"
+  },
+  {
+    "id": "h10",
+    "left": "گوشی POCO F6 Pro 12/512GB",
+    "right": "پوکو F6 Pro رم 12 حافظه 512GB",
+    "expected": "match",
+    "reasonFa": "پسوند Pro و هر دو ظرفیت رم و حافظه در دو عنوان برابرند.",
+    "reasonEn": "The Pro suffix and both RAM and storage capacities match explicitly.",
+    "split": "holdout"
+  },
+  {
+    "id": "h11",
+    "left": "گوشی Huawei Pura 70 12GB/256GB",
+    "right": "Huawei Pura 70 12GB RAM",
+    "expected": "review",
+    "reasonFa": "حافظهٔ داخلی در عنوان دوم ذکر نشده است.",
+    "reasonEn": "The second title omits storage.",
+    "split": "holdout"
+  },
+  {
+    "id": "h12",
+    "left": "Tecno Camon 30 Premier 5G 12GB 512GB",
+    "right": "تکنو Camon 30 Premier 5G رم 12",
+    "expected": "review",
+    "reasonFa": "حافظهٔ داخلی در عنوان دوم ذکر نشده است.",
+    "reasonEn": "The second title omits storage.",
+    "split": "holdout"
+  },
+  {
+    "id": "h13",
+    "left": "گوشی Infinix Zero 40 5G رم 12 حافظه 256",
+    "right": "Infinix Zero 40 5G 12GB/256GB",
+    "expected": "match",
+    "reasonFa": "مدل و پسوند 5G و رم ۱۲ و حافظه ۲۵۶ صریحاً در هر دو آمده.",
+    "reasonEn": "Both explicitly identify Zero 40 5G with 12 GB RAM and 256 GB storage.",
+    "split": "holdout"
+  },
+  {
+    "id": "h14",
+    "left": "گوشی OnePlus Nord 4 12GB/256GB",
+    "right": "OnePlus Nord CE4 12GB/256GB",
+    "expected": "different",
+    "reasonFa": "مدل Nord 4 با Nord CE4 یکسان نیست؛ نام مدل صریحاً تفاوت دارد.",
+    "reasonEn": "Nord 4 and Nord CE4 are distinct explicitly named models.",
+    "split": "holdout"
+  },
+  {
+    "id": "h15",
+    "left": "گوشی Google Pixel 9 Pro XL 16GB/256GB",
+    "right": "پیکسل 9 Pro XL حافظه 256 گیگ",
+    "expected": "review",
+    "reasonFa": "رم در عنوان دوم ذکر نشده است.",
+    "reasonEn": "The second title omits RAM.",
+    "split": "holdout"
+  },
+  {
+    "id": "h16",
+    "left": "گوشی Oppo Reno12 F 5G 12/256GB",
+    "right": "OPPO Reno12 F 4G رم 12 حافظه 256",
+    "expected": "different",
+    "reasonFa": "پسوند شبکه 5G و 4G تعارض صریح دارد.",
+    "reasonEn": "The explicit 5G and 4G model variants conflict.",
+    "split": "holdout"
+  },
+  {
+    "id": "h17",
+    "left": "گوشی ZTE nubia Z60 Ultra 16GB/512GB",
+    "right": "نوبیا Z60 Ultra گلوبال 512 گیگ",
+    "expected": "review",
+    "reasonFa": "عنوان دوم رم را ندارد؛ مشخصات لازم برای تطبیق کامل نیست.",
+    "reasonEn": "The second title lacks RAM, leaving the required comparison incomplete.",
+    "split": "holdout"
+  },
+  {
+    "id": "h18",
+    "left": "شارژر اصلی Xiaomi 14T Pro 120W",
+    "right": "Xiaomi 14T Pro 12GB 512GB گوشی",
+    "expected": "different",
+    "reasonFa": "عنوان اول شارژر و وسیله جانبی است، نه گوشی؛ اختلاف نوع کالا کافی است.",
+    "reasonEn": "The first title is a charger accessory, not a handset, which is sufficient to mark different.",
+    "split": "holdout"
+  }
+]

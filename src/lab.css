@@ -1,0 +1,374 @@
+.intentSummary,
+.sellers button,
+.sellers small,
+.labHead h1,
+.studio h2,
+.decisions,
+.route,
+.evidenceLine,
+.labPanel .spread,
+.promptDiff-prompts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.routeLab .inputs {
+  margin: 0;
+  gap: 14px;
+  align-items: end;
+}
+.labPanel input[type='range'] {
+  accent-color: var(--accent);
+}
+@media (max-width: 600px) {
+  .labPanel .controls label:has(select) {
+    grid-column: 1/-1;
+  }
+  .routeLab .route > span {
+    transform: rotate(90deg);
+  }
+  [dir='rtl'] .routeLab .route > span {
+    transform: rotate(-90deg);
+  }
+  .routeLab .route {
+    gap: 4px;
+  }
+  .routeLab .inputs {
+    gap: 8px;
+  }
+}
+.routeLab h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.routeLab .controls input[type='range'] {
+  height: 42px;
+}
+.routeLab .decisions > div {
+  flex: 1 1 160px;
+  overflow-wrap: anywhere;
+}
+.routeLab .inputs label {
+  min-width: 0;
+}
+.intentSummary {
+  margin-top: 14px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.intentSummary button,
+.quote,
+.arenaTabs .matchLink,
+.labHead h1 svg,
+.routeLab h2 svg,
+.studio h2 svg {
+  color: var(--accent);
+}
+.intentSummary .primary,
+.matchLink {
+  margin-inline-start: auto;
+}
+.sellers {
+  border-block: 1px solid var(--stroke);
+  padding-block: 14px;
+  margin: 20px auto;
+}
+.sellers button {
+  justify-content: space-between;
+  text-align: start;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.sellers button[aria-pressed='true'],
+.sellers button:hover {
+  background: var(--mint);
+  color: var(--accent);
+}
+.sellers small {
+  color: var(--dim);
+  font-size: 12px;
+}
+.quote {
+  font-size: 12px;
+  margin: 4px 0;
+}
+.examples {
+  flex-wrap: wrap;
+}
+.arenaTabs {
+  flex-wrap: wrap;
+}
+.arena .labHead {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.matching .labHead h1 {
+  font-size: clamp(23px, 3vw, 34px);
+  letter-spacing: normal;
+}
+.matching .labHead svg {
+  flex-shrink: 0;
+}
+.matchGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.labPanel,
+.promptDiff {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 20px 0;
+}
+.matching > p,
+.labPanel p,
+.promptDiff p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--dim);
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.arena .labPanel .spread select {
+  width: auto;
+  max-width: 100%;
+}
+.arena .labPanel label,
+.promptDiff label {
+  display: block;
+  color: var(--dim);
+  margin: 12px 0 0;
+}
+.arena .labPanel textarea,
+.arena .labPanel input:not([type='checkbox']),
+.arena .labPanel select,
+.promptDiff input {
+  display: block;
+  background: var(--base);
+  margin-top: 4px;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+}
+.arena .labPanel textarea {
+  padding: 10px 14px;
+  line-height: 1.7;
+  resize: vertical;
+  min-height: 75px;
+}
+.signalGrid,
+.matrix,
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.signalGrid {
+  margin-block: 20px;
+}
+.signalGrid > div {
+  border-inline-start: 2px solid var(--stroke);
+  padding-inline-start: 10px;
+  overflow-wrap: anywhere;
+}
+.signalGrid small,
+.signalGrid bdi {
+  display: block;
+}
+.signalGrid .conflict {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.decisions > div {
+  flex: 1;
+  background: var(--raised);
+  padding: 12px;
+  border-radius: 10px;
+}
+.decisions > div:last-child,
+.route bdi {
+  background: var(--mint);
+  color: var(--accent);
+}
+.decisions strong {
+  display: block;
+  font-size: 18px;
+}
+.scoreTable {
+  margin: 12px 0;
+}
+.scoreTable > div {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 8px;
+  border-block-end: 1px solid var(--stroke);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.scoreTable > div:first-child,
+.signalGrid small {
+  color: var(--dim);
+  font-size: 13px;
+}
+.scoreTable > div > *:last-child {
+  color: var(--accent);
+}
+.matrix {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.matrix button {
+  justify-content: center;
+  min-height: 35px;
+  font-size: 13px;
+  background: var(--raised);
+  color: var(--accent);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.matrix .miss {
+  color: var(--warn);
+  background: #37261c;
+}
+.matrix button[aria-pressed='true'],
+.matrix button:hover {
+  border-color: currentColor;
+}
+.promptLab pre,
+.promptDiff pre {
+  padding: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  font-size: 13px;
+  border-radius: 10px;
+  background: var(--base);
+  margin: 14px 0 0;
+}
+.promptDiff-prompts {
+  align-items: flex-start;
+}
+.promptDiff-prompts > div {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.promptDiff input {
+  padding: 8px;
+}
+.controls {
+  column-gap: 18px;
+  align-items: end;
+}
+.controls label {
+  min-width: 0;
+}
+.arena .controls .retryToggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.route {
+  justify-content: center;
+  margin: 24px auto 16px;
+  padding: 20px;
+  border: 1px dashed #3d5462;
+  border-radius: 12px;
+  background: var(--base);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.route bdi {
+  border: 1px solid #337668;
+  border-radius: 8px;
+  padding: 12px;
+}
+.route span {
+  font-size: 13px;
+  color: var(--dim);
+}
+.studio .delta {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 18px;
+  padding: 10px 0;
+}
+.studio details,
+.promptDiff {
+  overflow-wrap: anywhere;
+}
+.evidenceLine {
+  justify-content: space-between;
+  padding: 6px;
+  border-bottom: 1px solid var(--stroke);
+}
+@media (max-width: 940px) {
+  .matchGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .matchGrid .labPanel {
+    margin-bottom: 0;
+  }
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .labPanel,
+  .promptDiff {
+    padding: 14px;
+  }
+  .arena .arenaTabs {
+    gap: 6px 14px;
+  }
+  .arenaTabs .matchLink {
+    margin: 0;
+    font-size: 14px;
+  }
+  .signalGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .matrix {
+    gap: 4px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .labPanel .spread h2,
+  .studio h2 {
+    font-size: 18px;
+  }
+  .decisions {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .decisions > div {
+    padding: 8px;
+  }
+  .scoreTable {
+    font-size: 13px;
+  }
+  .route {
+    padding: 12px;
+  }
+  .route bdi {
+    width: 100%;
+  }
+  .controls {
+    column-gap: 10px;
+  }
+  .intentSummary .primary {
+    margin: 0;
+  }
+}
+@media (max-width: 380px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

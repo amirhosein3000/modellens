@@ -1,0 +1,326 @@
+[
+  {
+    "id": "d01",
+    "left": "Xiaomi Redmi Note 13 Pro 5G 256GB RAM 12GB",
+    "right": "ردمی نوت ۱۳ پرو 5G حافظه ۲۵۶ رم ۱۲ گیگ",
+    "expected": "match",
+    "split": "dev",
+    "reasonFa": "مدل، حافظه و رم صریحاً یکسان‌اند.",
+    "reasonEn": "Model, storage and RAM are explicitly identical."
+  },
+  {
+    "id": "d02",
+    "left": "Redmi Note 13 Pro 5G 256/12 مشکی",
+    "right": "Redmi Note 13 Pro 5G 512GB RAM 12GB",
+    "expected": "different",
+    "split": "dev",
+    "reasonFa": "ظرفیت حافظه متفاوت است.",
+    "reasonEn": "Storage capacity conflicts."
+  },
+  {
+    "id": "d03",
+    "left": "Xiaomi Redmi Note 13 Pro",
+    "right": "ردمی نوت ۱۳ پرو آبی، مشخصات حافظه نامشخص",
+    "expected": "review",
+    "split": "dev",
+    "reasonFa": "حافظه و رم هر دو آگهی کامل نیستند.",
+    "reasonEn": "Storage and RAM are not fully stated."
+  },
+  {
+    "id": "d04",
+    "left": "Redmi Note 13 Pro 5G 256GB 8GB RAM",
+    "right": "Redmi Note 13 5G 256GB 8GB RAM",
+    "expected": "different",
+    "split": "dev",
+    "reasonFa": "پسوند Pro و خانواده مدل متفاوت است.",
+    "reasonEn": "The Pro designation and model family differ."
+  },
+  {
+    "id": "t01",
+    "left": "Samsung Galaxy A55 5G 256GB 8GB RAM Awesome Navy",
+    "right": "سامسونگ گلکسی A55 5G حافظه ۲۵۶ گیگ رم ۸ گیگ سرمه‌ای",
+    "expected": "match",
+    "split": "test",
+    "reasonFa": "مدل، حافظه و رم صریحاً یکسان‌اند؛ رنگ تفاوتی در واریانت اصلی ندارد.",
+    "reasonEn": "Model, storage and RAM match explicitly; color does not change the core variant."
+  },
+  {
+    "id": "t02",
+    "left": "Samsung Galaxy A55 5G 128GB RAM 8GB",
+    "right": "Galaxy A55 5G 256GB RAM 8GB",
+    "expected": "different",
+    "split": "test",
+    "reasonFa": "حافظهٔ اول ۱۲۸ و دومی ۲۵۶ گیگابایت است.",
+    "reasonEn": "Storage differs, 128 GB versus 256 GB."
+  },
+  {
+    "id": "t03",
+    "left": "Galaxy A55 5G 256GB 8GB RAM",
+    "right": "گوشی سامسونگ A55 5G، رم ۸، حافظه نامشخص",
+    "expected": "review",
+    "split": "test",
+    "reasonFa": "حافظهٔ داخلی در عنوان دوم نامشخص است.",
+    "reasonEn": "Storage is missing in the second title."
+  },
+  {
+    "id": "t04",
+    "left": "Galaxy A55 5G 256GB 8GB RAM",
+    "right": "Galaxy سری A 5G 256GB 8GB RAM",
+    "expected": "review",
+    "split": "test",
+    "reasonFa": "شمارهٔ مدل سری A در عنوان دوم مشخص نیست.",
+    "reasonEn": "The second title omits the A-series model number."
+  },
+  {
+    "id": "t05",
+    "left": "قاب گوشی Galaxy A55 5G مدل شفاف",
+    "right": "Samsung Galaxy A55 5G 256GB 8GB RAM",
+    "expected": "different",
+    "split": "test",
+    "reasonFa": "آگهی اول قاب است، نه گوشی.",
+    "reasonEn": "The first listing is a phone case, not a phone."
+  },
+  {
+    "id": "t06",
+    "left": "Samsung Galaxy A55 5G 256GB 8GB RAM دو سیم‌کارت",
+    "right": "سامسونگ A55 فایوجی ۲۵۶/۸ گیگابایت",
+    "expected": "match",
+    "split": "test",
+    "reasonFa": "مدل و ظرفیت‌ها با نگارش متفاوت صریحاً برابرند.",
+    "reasonEn": "Model and capacities are explicitly equivalent despite different wording."
+  },
+  {
+    "id": "t07",
+    "left": "A55 5G سامسونگ 256 گیگ",
+    "right": "Samsung Galaxy A55 5G 256GB 8GB RAM",
+    "expected": "review",
+    "split": "test",
+    "reasonFa": "رم در آگهی اول مشخص نیست.",
+    "reasonEn": "RAM is not stated in the first listing."
+  },
+  {
+    "id": "t08",
+    "left": "Galaxy A55 5G 256GB RAM 8GB کارکرده",
+    "right": "Galaxy A55 5G 256GB RAM 12GB",
+    "expected": "different",
+    "split": "test",
+    "reasonFa": "مقدار رم متفاوت است.",
+    "reasonEn": "RAM differs."
+  },
+  {
+    "id": "t09",
+    "left": "Google Pixel 8a 128GB RAM 8GB Obsidian",
+    "right": "پیکسل 8a گوگل حافظه ۱۲۸ رم ۸ مشکی",
+    "expected": "match",
+    "split": "test",
+    "reasonFa": "مدل، حافظه و رم برابرند.",
+    "reasonEn": "Model, storage and RAM match."
+  },
+  {
+    "id": "t10",
+    "left": "Google Pixel 8a 128GB 8GB RAM",
+    "right": "Google Pixel 128GB 8GB RAM",
+    "expected": "review",
+    "split": "test",
+    "reasonFa": "مدل دقیق پیکسل در عنوان دوم مشخص نیست.",
+    "reasonEn": "The second Pixel model is unspecified."
+  },
+  {
+    "id": "t11",
+    "left": "Pixel 8a 128GB",
+    "right": "Google Pixel 8a 128GB RAM 8GB",
+    "expected": "review",
+    "split": "test",
+    "reasonFa": "رم در آگهی اول ذکر نشده است.",
+    "reasonEn": "RAM is absent from the first listing."
+  },
+  {
+    "id": "t12",
+    "left": "Google Pixel 8a 256GB RAM 8GB",
+    "right": "Pixel 8a 256GB RAM 8GB",
+    "expected": "match",
+    "split": "test",
+    "reasonFa": "مدل، رم و حافظه یکسان‌اند.",
+    "reasonEn": "Model, RAM and storage agree."
+  },
+  {
+    "id": "t13",
+    "left": "Google Pixel 8a 128GB 8GB RAM (نسخه ژاپن)",
+    "right": "پیکسل 8a ۱۲۸ گیگ رم ۸",
+    "expected": "match",
+    "split": "test",
+    "reasonFa": "مدل و ظرفیت‌های اصلی صریحاً یکسان‌اند.",
+    "reasonEn": "Core model and capacities are explicitly identical."
+  },
+  {
+    "id": "t14",
+    "left": "کاور Pixel 8a ضدضربه",
+    "right": "Google Pixel 8a 128GB RAM 8GB",
+    "expected": "different",
+    "split": "test",
+    "reasonFa": "یک طرف لوازم جانبی است.",
+    "reasonEn": "One side is an accessory."
+  },
+  {
+    "id": "t15",
+    "left": "Google Pixel 8a حافظه ۱۲۸ رم ۸",
+    "right": "Pixel 8a 128GB 8GB RAM",
+    "expected": "match",
+    "split": "test",
+    "reasonFa": "مدل و هر دو ظرفیت یکسان‌اند.",
+    "reasonEn": "Model and both capacities match."
+  },
+  {
+    "id": "t16",
+    "left": "Google Pixel 8a RAM 8GB",
+    "right": "Google Pixel 8a 128GB RAM 8GB",
+    "expected": "review",
+    "split": "test",
+    "reasonFa": "حافظه داخلی سمت چپ نامشخص است.",
+    "reasonEn": "Left listing omits internal storage."
+  },
+  {
+    "id": "t17",
+    "left": "POCO X6 Pro 5G 512GB 12GB RAM Yellow",
+    "right": "پوکو X6 پرو فایوجی ۵۱۲ گیگ رم ۱۲",
+    "expected": "match",
+    "split": "test",
+    "reasonFa": "مدل، حافظه و رم یکسان‌اند.",
+    "reasonEn": "Model, storage and RAM are identical."
+  },
+  {
+    "id": "t18",
+    "left": "POCO X6 Pro 5G 256GB 8GB RAM",
+    "right": "POCO X6 Pro 5G 512GB 12GB RAM",
+    "expected": "different",
+    "split": "test",
+    "reasonFa": "حافظه و رم هر دو تفاوت دارند.",
+    "reasonEn": "Both storage and RAM differ."
+  },
+  {
+    "id": "t19",
+    "left": "Poco X6 Pro 5G 512GB",
+    "right": "پوکو X6 پرو ۵۱۲ گیگ رم ۱۲",
+    "expected": "review",
+    "split": "test",
+    "reasonFa": "رم یکی از آگهی‌ها روشن نیست.",
+    "reasonEn": "RAM is unclear in one listing."
+  },
+  {
+    "id": "t20",
+    "left": "POCO X6 Pro 5G 512GB 12GB RAM",
+    "right": "POCO X6 5G 512GB 12GB RAM",
+    "expected": "different",
+    "split": "test",
+    "reasonFa": "پسوند Pro وجود ندارد و مدل متفاوت است.",
+    "reasonEn": "The Pro designation is absent; these are different models."
+  },
+  {
+    "id": "t21",
+    "left": "Poco X6 Pro 512GB 12GB RAM پک گلوبال",
+    "right": "POCO X6 Pro 5G 512GB RAM 12GB",
+    "expected": "match",
+    "split": "test",
+    "reasonFa": "مدل و ظرفیت‌های صریحاً برابر.",
+    "reasonEn": "Model and explicitly stated capacities match."
+  },
+  {
+    "id": "t22",
+    "left": "محافظ صفحه POCO X6 Pro",
+    "right": "Poco X6 Pro 5G 512GB 12GB RAM",
+    "expected": "different",
+    "split": "test",
+    "reasonFa": "محافظ صفحه گوشی نیست.",
+    "reasonEn": "A screen protector is not a phone."
+  },
+  {
+    "id": "t23",
+    "left": "POCO X6 Pro 5G 512GB RAM 12GB",
+    "right": "پوکو X6 پرو 5G حافظه ۵۱۲ رم ۸",
+    "expected": "different",
+    "split": "test",
+    "reasonFa": "مقدار رم متفاوت است.",
+    "reasonEn": "RAM amount differs."
+  },
+  {
+    "id": "t24",
+    "left": "POCO X6 Pro 5G 512GB RAM 12GB",
+    "right": "X6 Pro 5G گوشی پوکو ظرفیت نامعلوم",
+    "expected": "review",
+    "split": "test",
+    "reasonFa": "ظرفیت‌های رم و حافظه در طرف دوم کامل نیستند.",
+    "reasonEn": "Storage and RAM are incomplete on the second side."
+  },
+  {
+    "id": "d05",
+    "left": "Samsung Galaxy S23 FE 256GB RAM 8GB",
+    "right": "سامسونگ S23 FE ۲۵۶ گیگ رم ۸",
+    "expected": "match",
+    "split": "dev",
+    "reasonFa": "مدل و ظرفیت‌ها برابرند.",
+    "reasonEn": "Model and capacities match."
+  },
+  {
+    "id": "d06",
+    "left": "Galaxy S23 FE 128GB 8GB RAM",
+    "right": "Galaxy S23 FE 256GB 8GB RAM",
+    "expected": "different",
+    "split": "dev",
+    "reasonFa": "حافظه متفاوت است.",
+    "reasonEn": "Storage differs."
+  },
+  {
+    "id": "d07",
+    "left": "Samsung Galaxy S23 FE 256GB",
+    "right": "Galaxy S23 FE 256GB 8GB RAM",
+    "expected": "review",
+    "split": "dev",
+    "reasonFa": "رم آگهی نخست مشخص نیست.",
+    "reasonEn": "RAM is missing from the first listing."
+  },
+  {
+    "id": "d08",
+    "left": "Samsung Galaxy S23 FE 256GB 8GB RAM",
+    "right": "Samsung Galaxy S series 256GB 8GB RAM",
+    "expected": "review",
+    "split": "dev",
+    "reasonFa": "مدل سری S مشخص نیست.",
+    "reasonEn": "The S-series model is unspecified."
+  },
+  {
+    "id": "d09",
+    "left": "Galaxy S23 FE 256GB RAM 8GB",
+    "right": "S23 FE سامسونگ ۲۵۶/۸",
+    "expected": "match",
+    "split": "dev",
+    "reasonFa": "هویت و ظرفیت‌های اصلی با نگارش متفاوت یکسان‌اند.",
+    "reasonEn": "Core identity and capacities match despite wording."
+  },
+  {
+    "id": "d10",
+    "left": "Galaxy S23 FE 256GB 8GB RAM",
+    "right": "کابل شارژ سامسونگ S23 FE",
+    "expected": "different",
+    "split": "dev",
+    "reasonFa": "طرف دوم کابل است، نه گوشی.",
+    "reasonEn": "The second item is a cable, not a phone."
+  },
+  {
+    "id": "d11",
+    "left": "Samsung Galaxy S23 FE حافظه ۲۵۶ رم ۸",
+    "right": "Samsung S23 FE 256GB RAM 8GB",
+    "expected": "match",
+    "split": "dev",
+    "reasonFa": "مدل و ظرفیت‌ها صریحاً برابرند.",
+    "reasonEn": "Model and capacities are explicitly equal."
+  },
+  {
+    "id": "d12",
+    "left": "Galaxy S23 FE رم ۸ حافظه نامعلوم",
+    "right": "Samsung Galaxy S23 FE 256GB 8GB RAM",
+    "expected": "review",
+    "split": "dev",
+    "reasonFa": "حافظه داخلی سمت چپ نامشخص است.",
+    "reasonEn": "Left side omits internal storage."
+  }
+]

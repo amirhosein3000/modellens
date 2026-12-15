@@ -1,0 +1,19 @@
+{
+  "dspyVersion": "3.5.0",
+  "candidates": [
+    {
+      "id": "zero-shot",
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.",
+      "demoIds": []
+    },
+    {
+      "id": "three-shot",
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.\n\nTitle A: Xiaomi Redmi Note 13 Pro 5G 256GB RAM 12GB\nTitle B: ردمی نوت ۱۳ پرو 5G حافظه ۲۵۶ رم ۱۲ گیگ\nLabel: match\n\nTitle A: Redmi Note 13 Pro 5G 256/12 مشکی\nTitle B: Redmi Note 13 Pro 5G 512GB RAM 12GB\nLabel: different\n\nTitle A: Xiaomi Redmi Note 13 Pro\nTitle B: ردمی نوت ۱۳ پرو آبی، مشخصات حافظه نامشخص\nLabel: review",
+      "demoIds": [
+        "d01",
+        "d02",
+        "d03"
+      ]
+    }
+  ]
+}

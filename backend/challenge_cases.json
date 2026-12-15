@@ -1,0 +1,110 @@
+[
+  {
+    "id": "c01",
+    "left": "اپل iPhone 15 Pro 256GB اکتیو، تیتانیوم نچرال",
+    "right": "آیفون ۱۵ پرو / 256 گیگ، رنگ آبی، رجیستر",
+    "expected": "review",
+    "reasonFa": "رم در هیچ‌کدام از عنوان‌ها ذکر نشده است.",
+    "reasonEn": "Neither listing states RAM.",
+    "split": "challenge"
+  },
+  {
+    "id": "c02",
+    "left": "iPhone 15 Pro Max 512GB دو سیم، کارکرده",
+    "right": "آیفون ۱۵ پرو مکس ۵۱۲ گیگابایت، نو",
+    "expected": "review",
+    "reasonFa": "رم در هیچ‌کدام از عنوان‌ها ذکر نشده است.",
+    "reasonEn": "Neither listing states RAM.",
+    "split": "challenge"
+  },
+  {
+    "id": "c03",
+    "left": "سامسونگ S24 Ultra 12/256 گلوبال",
+    "right": "Galaxy S24 Ultra رم ۱۲ حافظه ۲۵۶، ویتنام",
+    "expected": "match",
+    "reasonFa": "هر دو Galaxy S24 Ultra با رم ۱۲ و حافظهٔ ۲۵۶ هستند؛ منطقه نادیده گرفته می‌شود.",
+    "reasonEn": "Both are Galaxy S24 Ultra with 12 GB RAM and 256 GB storage; region is ignored.",
+    "split": "challenge"
+  },
+  {
+    "id": "c04",
+    "left": "وان پلاس 12، رم 16، 512 گیگ",
+    "right": "OnePlus 12 16GB/512GB سبز",
+    "expected": "match",
+    "reasonFa": "مدل، رم و فضای ذخیره‌سازی صریحاً برابرند؛ رنگ نادیده گرفته می‌شود.",
+    "reasonEn": "The explicitly stated model, RAM and storage match; color is ignored.",
+    "split": "challenge"
+  },
+  {
+    "id": "c05",
+    "left": "iPhone 15 Pro 256GB رم 8",
+    "right": "آیفون ۱۵ پرو مکس 256 گیگ رم ۸",
+    "expected": "different",
+    "reasonFa": "پسوند Pro و Pro Max مدل اصلی متفاوت است.",
+    "reasonEn": "The core model suffix differs: Pro versus Pro Max.",
+    "split": "challenge"
+  },
+  {
+    "id": "c06",
+    "left": "Galaxy S24 Ultra 12/256",
+    "right": "سامسونگ S24 Ultra دوازده رم ۵۱۲ گیگ",
+    "expected": "different",
+    "reasonFa": "فضای ذخیره‌سازی ۲۵۶ در برابر ۵۱۲ گیگابایت است.",
+    "reasonEn": "Storage conflicts: 256 GB versus 512 GB.",
+    "split": "challenge"
+  },
+  {
+    "id": "c07",
+    "left": "OnePlus 12 رم 16 حافظه 512",
+    "right": "وان‌پلاس ۱۲ رم ۱۲ حافظه ۵۱۲",
+    "expected": "different",
+    "reasonFa": "رم ۱۶ در برابر ۱۲ گیگابایت است.",
+    "reasonEn": "RAM conflicts: 16 GB versus 12 GB.",
+    "split": "challenge"
+  },
+  {
+    "id": "c08",
+    "left": "آیفون ۱۵ پرو مکس ۲۵۶ گیگ رم ۸",
+    "right": "قاب مگ‌سیف مناسب iPhone 15 Pro Max",
+    "expected": "different",
+    "reasonFa": "یک مورد گوشی است و دیگری قاب جانبی؛ بنابراین متفاوت‌اند.",
+    "reasonEn": "One listing is a phone and the other is an accessory case.",
+    "split": "challenge"
+  },
+  {
+    "id": "c09",
+    "left": "iPhone 15 Pro 256GB",
+    "right": "آیفون ۱۵ پرو ۵۱۲ گیگ رم ۸",
+    "expected": "different",
+    "reasonFa": "حافظهٔ ذخیره‌سازی صریحاً ناسازگار است، هرچند رم در عنوان اول نیامده.",
+    "reasonEn": "Explicit storage conflicts, even though RAM is omitted from the first title.",
+    "split": "challenge"
+  },
+  {
+    "id": "c10",
+    "left": "گوشی سامسونگ S24 Ultra 12/256",
+    "right": "Samsung Galaxy S24 Ultra کارکرده",
+    "expected": "review",
+    "reasonFa": "عنوان دوم رم و حافظه را مشخص نمی‌کند، پس همسانی کامل تأییدشدنی نیست.",
+    "reasonEn": "The second title omits RAM and storage, so full identity cannot be confirmed.",
+    "split": "challenge"
+  },
+  {
+    "id": "c11",
+    "left": "OnePlus 12 16GB 512GB",
+    "right": "وان پلاس ۱۲ رم ۱۶",
+    "expected": "review",
+    "reasonFa": "عنوان دوم فضای ذخیره‌سازی را ندارد؛ نبود اطلاعات تعارض محسوب نمی‌شود.",
+    "reasonEn": "The second title omits storage; missing information is not a conflict.",
+    "split": "challenge"
+  },
+  {
+    "id": "c12",
+    "left": "iPhone 15 Pro Max 1TB",
+    "right": "آیفون ۱۵ پرو مکس",
+    "expected": "review",
+    "reasonFa": "فضای ذخیره‌سازی عنوان دوم مشخص نیست، بنابراین نیاز به بررسی دارد.",
+    "reasonEn": "Storage is missing from the second title, so the pair needs review.",
+    "split": "challenge"
+  }
+]

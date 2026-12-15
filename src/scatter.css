@@ -1,0 +1,118 @@
+.scatter-wrap {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.scatter-wrap h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.scatter-wrap > p {
+  margin: 4px 0 12px;
+  color: var(--dim);
+}
+.scatter {
+  position: relative;
+  padding: 8px 8px 26px 42px;
+  height: 190px;
+}
+.scatter-field {
+  position: relative;
+  height: 100%;
+  border-left: 1px solid var(--dim);
+  border-bottom: 1px solid var(--dim);
+}
+.scatter-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--stroke);
+}
+.scatter-mid {
+  top: 50%;
+}
+.scatter-end {
+  top: 0;
+}
+.scatter-y-top,
+.scatter-y-bottom {
+  position: absolute;
+  left: 0;
+  color: var(--dim);
+  font-size: 12px;
+}
+.scatter-y-top {
+  top: 0;
+}
+.scatter-y-bottom {
+  bottom: 26px;
+}
+.scatter-x-labels {
+  position: absolute;
+  left: 42px;
+  right: 8px;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 12px;
+}
+.scatter-dot {
+  position: absolute;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--mint);
+  cursor: pointer;
+}
+.scatter-dot:hover,
+.scatter-dot.chosen {
+  background: var(--accent);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.scatter-dot:focus-visible,
+.scatter-legend button:focus-visible {
+  outline: 3px solid var(--warn);
+  outline-offset: 2px;
+}
+.scatter-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.scatter-legend button {
+  min-height: 36px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  padding: 4px 10px;
+  color: var(--text);
+  background: var(--raised);
+  cursor: pointer;
+}
+.scatter-legend button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+@media (max-width: 600px) {
+  .scatter-wrap {
+    padding: 12px;
+  }
+  .scatter {
+    height: 160px;
+  }
+  .scatter-dot {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scatter-dot {
+    transition: none;
+  }
+}

@@ -1,0 +1,613 @@
+.arena {
+  padding: 42px 0 90px;
+}
+.arenaHead {
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.arena .arenaHead h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 32px;
+  letter-spacing: normal;
+}
+.arenaHead h1 svg {
+  color: var(--accent);
+  width: 30px;
+  height: 30px;
+}
+.arenaHead p {
+  margin-top: 5px;
+}
+.arena h2 {
+  font-size: 20px;
+}
+.arena h2 small {
+  font-size: 13px;
+  font-weight: 500;
+  margin-inline-start: 8px;
+}
+.arenaTabs,
+.fileActions,
+.localModel,
+.link,
+.privacy,
+.arenaError,
+.verdict,
+.caveat,
+.offerSelect,
+.consent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.arenaTabs {
+  border-bottom: 1px solid var(--stroke);
+  gap: 30px;
+  margin-bottom: 26px;
+}
+.arenaTabs button {
+  color: var(--dim);
+  padding: 11px 0;
+  border-bottom: 2px solid transparent;
+}
+.arenaTabs button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.87fr) minmax(0, 2fr);
+  gap: 36px;
+  align-items: start;
+}
+.setup,
+.scoreboard section {
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 22px;
+  min-width: 0;
+}
+.setup {
+  position: sticky;
+  top: 16px;
+}
+.arena p,
+.arena label,
+.arena .line,
+.privacy,
+.schema,
+.arena small,
+.link,
+.responses summary {
+  font-size: 14px;
+}
+.localModel {
+  gap: 13px;
+  margin: 17px 0;
+  line-height: 1.55;
+}
+.localModel bdi {
+  font-size: 17px;
+  font-weight: 750;
+}
+.localModel > svg {
+  margin-inline-start: auto;
+  color: var(--accent);
+}
+.arena small {
+  display: block;
+  font-size: 13px;
+}
+.arena h2 small {
+  display: inline;
+}
+.modelMark {
+  background: #123a38;
+  color: #6ce4d0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.modelMark svg {
+  width: 24px;
+  height: 24px;
+}
+.m1 {
+  background: #1d304b;
+  color: #9bc6ff;
+}
+.criterion {
+  border-block: 1px solid var(--stroke);
+  padding: 18px 0;
+  margin: 20px 0;
+}
+.criterion h3 {
+  margin-bottom: 6px;
+}
+.consent {
+  align-items: flex-start;
+  gap: 4px;
+}
+.consent input {
+  flex-shrink: 0;
+  margin-block-start: 4px;
+}
+.run {
+  width: 100%;
+  margin: 16px 0 9px;
+}
+.privacy {
+  justify-content: center;
+  display: flex !important;
+  font-size: 13px;
+}
+.arena .privacy svg {
+  width: 15px;
+}
+.arenaError {
+  color: var(--warn);
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+.suite > .spread,
+.reportActions,
+.reportMeta {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.fileActions {
+  gap: 5px;
+}
+.fileActions button {
+  height: 36px;
+}
+.arena .line {
+  padding-inline: 13px;
+}
+.suite > p {
+  margin: 12px 0 20px;
+}
+.arena :is(select, input:not([type='checkbox']), textarea) {
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  font: inherit;
+  width: 100%;
+  padding: 8px 11px;
+  color: var(--text);
+  min-width: 0;
+}
+.arena :is(select, input:not([type='checkbox']), textarea):hover {
+  border-color: #43605e;
+}
+.arena textarea {
+  resize: vertical;
+  min-height: 84px;
+  display: block;
+}
+.caseHead,
+.caseRow {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr) minmax(116px, 25%) 32px;
+  gap: 10px;
+  align-items: center;
+}
+.caseHead,
+.caseRow > span {
+  font-size: 13px;
+  color: var(--dim);
+}
+.caseHead {
+  padding-bottom: 7px;
+}
+.caseRow {
+  padding: 7px 0;
+}
+.caseRow input {
+  height: 44px;
+}
+.caseRow input:dir(ltr) {
+  text-align: left;
+}
+.caseRow .square svg {
+  width: 16px;
+}
+.testCase {
+  border-top: 1px solid #1b242e;
+}
+.link {
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 36px;
+}
+.addCase {
+  margin-top: 12px;
+}
+.schema {
+  border-top: 1px solid var(--stroke);
+  margin-top: 20px;
+  padding: 14px 0;
+  color: var(--dim);
+}
+.schema p {
+  margin: 12px 0;
+}
+.schema pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.offerSelect {
+  margin: 15px 0;
+}
+.offerSelect .logo {
+  width: 26px;
+}
+.offerSelect label {
+  flex: 1;
+  min-width: 0;
+}
+.arena .setup select,
+.responses input {
+  background: var(--base);
+  margin-top: 4px;
+}
+.prompt {
+  display: block;
+  margin: 14px 0;
+}
+.prompt textarea,
+.responses textarea {
+  margin-top: 6px;
+}
+.responses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  gap: 16px;
+  margin: 12px 0 20px;
+}
+.responses > div {
+  min-width: 0;
+}
+.responses summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--dim);
+  margin-top: 6px;
+}
+.receipt {
+  padding: 13px 0;
+  border-top: 1px solid var(--stroke);
+}
+.reportActions {
+  margin: 0 0 22px;
+}
+.reportMeta {
+  margin: 20px 0 13px;
+}
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 16px;
+}
+.scoreboard .localModel {
+  margin: 0 0 14px;
+}
+.rateSummary {
+  align-items: baseline;
+  color: var(--dim);
+}
+.rateSummary strong {
+  font-size: 35px;
+  font-weight: 750;
+  color: var(--text);
+}
+.meter {
+  height: 10px;
+  display: flex;
+  gap: 5px;
+  margin: 6px 0 10px;
+}
+.meter span {
+  flex: 1;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.meter span.miss {
+  background: var(--warn);
+}
+.scoreboard dl {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.scoreboard dl > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.caveat {
+  margin: 18px 0 30px;
+}
+.caveat svg {
+  color: var(--accent);
+}
+.traceTable {
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.traceRow {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(var(--models), 1fr);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.traceRow + .traceRow {
+  border-top: 1px solid var(--stroke);
+}
+.traceRow > div {
+  padding: 15px 20px;
+  min-width: 0;
+}
+.traceRow > div + div {
+  border-inline-start: 1px solid var(--stroke);
+}
+.traceRow > div > div {
+  white-space: pre-wrap;
+  margin: 4px 0;
+}
+.verdict {
+  color: var(--accent);
+  gap: 6px;
+}
+.verdict.fail {
+  color: var(--warn);
+}
+.verdict bdi {
+  color: var(--text);
+}
+@media (max-width: 1120px) {
+  .bar {
+    gap: 24px;
+  }
+  nav {
+    gap: 18px;
+  }
+  .bench {
+    gap: 20px;
+  }
+  .setup {
+    padding: 17px;
+  }
+}
+@media (min-width: 761px) and (max-width: 920px) {
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .tools {
+    gap: 7px;
+  }
+  .tools i {
+    display: none;
+  }
+  .brand {
+    font-size: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  .setup {
+    position: static;
+  }
+  .arena {
+    padding-top: 24px;
+  }
+  .traceRow > div {
+    padding: 12px;
+  }
+  .setup .localModel {
+    margin: 12px 0;
+  }
+  .criterion {
+    padding: 12px 0;
+    margin: 14px 0;
+  }
+}
+@media (max-width: 640px) {
+  nav svg {
+    display: none;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .arena .arenaHead h1 {
+    font-size: 24px;
+    gap: 6px;
+  }
+  .arenaHead h1 svg {
+    width: 22px;
+  }
+  .arenaHead {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .arenaHead .line {
+    height: 35px;
+  }
+  .arenaTabs {
+    margin-bottom: 14px;
+  }
+  .arena h2 {
+    font-size: 18px;
+  }
+  .arena h2 small {
+    margin-inline-start: 3px;
+  }
+  .caseHead {
+    display: none;
+  }
+  .caseRow {
+    grid-template-columns: 20px minmax(0, 1fr) 32px;
+    gap: 6px;
+  }
+  .caseRow input:first-of-type {
+    grid-column: 2/4;
+  }
+  .caseRow input:first-of-type + * {
+    grid-column: 2;
+  }
+  .testCase {
+    padding: 4px 0;
+  }
+  .traceRow {
+    grid-template-columns: repeat(var(--models), minmax(0, 1fr));
+  }
+  .traceRow > div:first-child {
+    grid-column: 1/-1;
+    background: var(--base);
+  }
+  .traceRow > div {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .traceRow small {
+    font-size: 12px;
+  }
+  .scoreboard section {
+    padding: 15px;
+  }
+  .reportActions .primary,
+  .reportActions .line {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .scoreboard {
+    gap: 10px;
+  }
+  .arenaTabs button {
+    font-size: 14px;
+  }
+  .suite {
+    min-width: 0;
+  }
+  .arena .line {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 375px) {
+  nav button {
+    font-size: 11px;
+  }
+  .arenaTabs {
+    gap: 18px;
+  }
+  .reportActions {
+    gap: 6px;
+  }
+  .traceRow {
+    display: block;
+  }
+  .traceRow > div + div {
+    border-top: 1px solid var(--stroke);
+  }
+}
+.quality {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+}
+.quality p,
+.quality > small {
+  margin: 8px 0;
+}
+.constraints {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin: 18px 0;
+}
+.arena .constraints input {
+  display: block;
+  margin-top: 8px;
+}
+.arena .constraints input[type='range'] {
+  accent-color: var(--accent);
+  height: 38px;
+  padding: 0;
+}
+.costRow {
+  display: grid;
+  grid-template-columns: 1fr 2fr 130px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--stroke);
+}
+.costRow .track {
+  display: flex;
+  height: 8px;
+  background: var(--raised);
+  border-radius: 4px;
+}
+.costRow > bdi {
+  justify-self: end;
+  overflow-wrap: anywhere;
+}
+.costRow.efficient small {
+  color: var(--accent);
+}
+.missingFields {
+  margin-top: 12px;
+  color: var(--warn);
+}
+@media (max-width: 640px) {
+  header nav svg {
+    display: none;
+  }
+  .constraints,
+  .costRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .costRow {
+    grid-template-columns: 1fr auto;
+  }
+  .costRow .track {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .quality {
+    padding: 14px;
+  }
+  .arenaHead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+  .arenaHead > div {
+    display: contents;
+  }
+  .arenaHead p {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .arenaHead .line {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  .arena .arenaHead h1 {
+    font-size: 21px;
+  }
+}

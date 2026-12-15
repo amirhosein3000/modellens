@@ -1,0 +1,415 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct",
+  "quantization": "Q4_K_M",
+  "runtime": "llama.cpp b13350",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "dspyVersion": "3.5.0",
+  "date": "2026-12-15T22:21:37.278142+00:00",
+  "temperature": 0,
+  "seed": 42,
+  "runs": [
+    {
+      "id": "zero-shot",
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.",
+      "demoIds": [],
+      "validation": [
+        {
+          "id": "d04",
+          "output": "review",
+          "inputTokens": 110,
+          "outputTokens": 2,
+          "latencyMs": 735.73
+        },
+        {
+          "id": "d05",
+          "output": "match",
+          "inputTokens": 113,
+          "outputTokens": 2,
+          "latencyMs": 837.26
+        },
+        {
+          "id": "d06",
+          "output": "review",
+          "inputTokens": 101,
+          "outputTokens": 2,
+          "latencyMs": 716.2
+        },
+        {
+          "id": "d07",
+          "output": "match",
+          "inputTokens": 98,
+          "outputTokens": 2,
+          "latencyMs": 695.02
+        },
+        {
+          "id": "d08",
+          "output": "match",
+          "inputTokens": 101,
+          "outputTokens": 2,
+          "latencyMs": 615.84
+        },
+        {
+          "id": "d09",
+          "output": "match",
+          "inputTokens": 106,
+          "outputTokens": 2,
+          "latencyMs": 660.19
+        },
+        {
+          "id": "d10",
+          "output": "review",
+          "inputTokens": 101,
+          "outputTokens": 2,
+          "latencyMs": 685.54
+        },
+        {
+          "id": "d11",
+          "output": "match",
+          "inputTokens": 108,
+          "outputTokens": 2,
+          "latencyMs": 683.06
+        },
+        {
+          "id": "d12",
+          "output": "match",
+          "inputTokens": 104,
+          "outputTokens": 2,
+          "latencyMs": 667.7
+        }
+      ],
+      "validationCorrect": 3,
+      "test": [
+        {
+          "id": "h01",
+          "output": "match",
+          "inputTokens": 135,
+          "outputTokens": 2,
+          "latencyMs": 976.79
+        },
+        {
+          "id": "h02",
+          "output": "review",
+          "inputTokens": 124,
+          "outputTokens": 2,
+          "latencyMs": 774.45
+        },
+        {
+          "id": "h03",
+          "output": "match",
+          "inputTokens": 118,
+          "outputTokens": 2,
+          "latencyMs": 739.33
+        },
+        {
+          "id": "h04",
+          "output": "review",
+          "inputTokens": 107,
+          "outputTokens": 2,
+          "latencyMs": 683.54
+        },
+        {
+          "id": "h05",
+          "output": "review",
+          "inputTokens": 122,
+          "outputTokens": 2,
+          "latencyMs": 758.62
+        },
+        {
+          "id": "h06",
+          "output": "review",
+          "inputTokens": 122,
+          "outputTokens": 2,
+          "latencyMs": 728.38
+        },
+        {
+          "id": "h07",
+          "output": "review",
+          "inputTokens": 111,
+          "outputTokens": 2,
+          "latencyMs": 692.1
+        },
+        {
+          "id": "h08",
+          "output": "match",
+          "inputTokens": 115,
+          "outputTokens": 2,
+          "latencyMs": 716.12
+        },
+        {
+          "id": "h09",
+          "output": "review",
+          "inputTokens": 111,
+          "outputTokens": 2,
+          "latencyMs": 724.18
+        },
+        {
+          "id": "h10",
+          "output": "review",
+          "inputTokens": 111,
+          "outputTokens": 2,
+          "latencyMs": 804.06
+        },
+        {
+          "id": "h11",
+          "output": "match",
+          "inputTokens": 103,
+          "outputTokens": 2,
+          "latencyMs": 820.9
+        },
+        {
+          "id": "h12",
+          "output": "review",
+          "inputTokens": 110,
+          "outputTokens": 2,
+          "latencyMs": 714.62
+        },
+        {
+          "id": "h13",
+          "output": "match",
+          "inputTokens": 118,
+          "outputTokens": 2,
+          "latencyMs": 1070.06
+        },
+        {
+          "id": "h14",
+          "output": "review",
+          "inputTokens": 103,
+          "outputTokens": 2,
+          "latencyMs": 693.54
+        },
+        {
+          "id": "h15",
+          "output": "review",
+          "inputTokens": 111,
+          "outputTokens": 2,
+          "latencyMs": 833.81
+        },
+        {
+          "id": "h16",
+          "output": "review",
+          "inputTokens": 115,
+          "outputTokens": 2,
+          "latencyMs": 954.66
+        },
+        {
+          "id": "h17",
+          "output": "review",
+          "inputTokens": 116,
+          "outputTokens": 2,
+          "latencyMs": 772.03
+        },
+        {
+          "id": "h18",
+          "output": "review",
+          "inputTokens": 110,
+          "outputTokens": 2,
+          "latencyMs": 829.96
+        }
+      ]
+    },
+    {
+      "id": "three-shot",
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.\n\nTitle A: Xiaomi Redmi Note 13 Pro 5G 256GB RAM 12GB\nTitle B: ردمی نوت ۱۳ پرو 5G حافظه ۲۵۶ رم ۱۲ گیگ\nLabel: match\n\nTitle A: Redmi Note 13 Pro 5G 256/12 مشکی\nTitle B: Redmi Note 13 Pro 5G 512GB RAM 12GB\nLabel: different\n\nTitle A: Xiaomi Redmi Note 13 Pro\nTitle B: ردمی نوت ۱۳ پرو آبی، مشخصات حافظه نامشخص\nLabel: review",
+      "demoIds": [
+        "d01",
+        "d02",
+        "d03"
+      ],
+      "validation": [
+        {
+          "id": "d04",
+          "output": "match",
+          "inputTokens": 275,
+          "outputTokens": 2,
+          "latencyMs": 1580.9
+        },
+        {
+          "id": "d05",
+          "output": "match",
+          "inputTokens": 278,
+          "outputTokens": 2,
+          "latencyMs": 1630.01
+        },
+        {
+          "id": "d06",
+          "output": "match",
+          "inputTokens": 266,
+          "outputTokens": 2,
+          "latencyMs": 1736.33
+        },
+        {
+          "id": "d07",
+          "output": "match",
+          "inputTokens": 263,
+          "outputTokens": 2,
+          "latencyMs": 1619.91
+        },
+        {
+          "id": "d08",
+          "output": "match",
+          "inputTokens": 266,
+          "outputTokens": 2,
+          "latencyMs": 1554.59
+        },
+        {
+          "id": "d09",
+          "output": "match",
+          "inputTokens": 271,
+          "outputTokens": 2,
+          "latencyMs": 1586.57
+        },
+        {
+          "id": "d10",
+          "output": "match",
+          "inputTokens": 266,
+          "outputTokens": 2,
+          "latencyMs": 1581.15
+        },
+        {
+          "id": "d11",
+          "output": "match",
+          "inputTokens": 273,
+          "outputTokens": 2,
+          "latencyMs": 1637.74
+        },
+        {
+          "id": "d12",
+          "output": "match",
+          "inputTokens": 269,
+          "outputTokens": 2,
+          "latencyMs": 1628.19
+        }
+      ],
+      "validationCorrect": 3,
+      "test": [
+        {
+          "id": "h01",
+          "output": "match",
+          "inputTokens": 300,
+          "outputTokens": 2,
+          "latencyMs": 1932.55
+        },
+        {
+          "id": "h02",
+          "output": "match",
+          "inputTokens": 289,
+          "outputTokens": 2,
+          "latencyMs": 1778.58
+        },
+        {
+          "id": "h03",
+          "output": "match",
+          "inputTokens": 283,
+          "outputTokens": 2,
+          "latencyMs": 1765.43
+        },
+        {
+          "id": "h04",
+          "output": "match",
+          "inputTokens": 272,
+          "outputTokens": 2,
+          "latencyMs": 1675.98
+        },
+        {
+          "id": "h05",
+          "output": "match",
+          "inputTokens": 287,
+          "outputTokens": 2,
+          "latencyMs": 1704.71
+        },
+        {
+          "id": "h06",
+          "output": "match",
+          "inputTokens": 287,
+          "outputTokens": 2,
+          "latencyMs": 1727.74
+        },
+        {
+          "id": "h07",
+          "output": "match",
+          "inputTokens": 276,
+          "outputTokens": 2,
+          "latencyMs": 1658.37
+        },
+        {
+          "id": "h08",
+          "output": "match",
+          "inputTokens": 280,
+          "outputTokens": 2,
+          "latencyMs": 1685.26
+        },
+        {
+          "id": "h09",
+          "output": "match",
+          "inputTokens": 276,
+          "outputTokens": 2,
+          "latencyMs": 1663.64
+        },
+        {
+          "id": "h10",
+          "output": "match",
+          "inputTokens": 276,
+          "outputTokens": 2,
+          "latencyMs": 1719.56
+        },
+        {
+          "id": "h11",
+          "output": "match",
+          "inputTokens": 268,
+          "outputTokens": 2,
+          "latencyMs": 1606.38
+        },
+        {
+          "id": "h12",
+          "output": "match",
+          "inputTokens": 275,
+          "outputTokens": 2,
+          "latencyMs": 1621.88
+        },
+        {
+          "id": "h13",
+          "output": "match",
+          "inputTokens": 283,
+          "outputTokens": 2,
+          "latencyMs": 1701.86
+        },
+        {
+          "id": "h14",
+          "output": "review",
+          "inputTokens": 268,
+          "outputTokens": 2,
+          "latencyMs": 1550.7
+        },
+        {
+          "id": "h15",
+          "output": "match",
+          "inputTokens": 276,
+          "outputTokens": 2,
+          "latencyMs": 2071.83
+        },
+        {
+          "id": "h16",
+          "output": "match",
+          "inputTokens": 280,
+          "outputTokens": 2,
+          "latencyMs": 2197.05
+        },
+        {
+          "id": "h17",
+          "output": "match",
+          "inputTokens": 281,
+          "outputTokens": 2,
+          "latencyMs": 1986.63
+        },
+        {
+          "id": "h18",
+          "output": "match",
+          "inputTokens": 275,
+          "outputTokens": 2,
+          "latencyMs": 1916.22
+        }
+      ]
+    }
+  ],
+  "selected": "zero-shot"
+}
