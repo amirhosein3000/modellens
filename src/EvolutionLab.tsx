@@ -1,4 +1,7 @@
-import {spaceURL, hosted} from './hosted'
+import presets from "../backend/penalties.json";
+const colab =
+  "https://colab.research.google.com/github/amirhosein3000/modellens/blob/main/ModelLens.ipynb";
+import { spaceURL, hosted } from "./hosted";
 import { Risk } from "./Risk";
 import { useState, useRef } from "react";
 import { Download, FlaskConical } from "lucide-react";
@@ -14,7 +17,9 @@ export function Evolution({ fa }: { fa: boolean }) {
   const [run, setRun] = useState<Run>(saved),
     [active, view] = useState(saved.winner),
     [idx, pick] = useState(1);
-  const [origin, source] = useState<"sample" | "file" | "local" | "space">("sample");
+  const [origin, source] = useState<"sample" | "file" | "local" | "space">(
+    "sample",
+  );
   const [baseline, write] = useState(saved.candidates[0].prompt),
     [penalty, change] = useState(saved.penalty);
   const [busy, working] = useState(false),
@@ -77,11 +82,13 @@ export function Evolution({ fa }: { fa: boolean }) {
         </a>
       </div>
       <p>
-        {origin === "space" ? t("اجرای فضای عمومی","Hugging Face CPU run") : origin === "sample"
-          ? t("بازپخش اجرای ثبت‌شده روی پردازندهٔ محلی", "Recorded CPU run")
-          : origin === "file"
-            ? t("گزارش واردشده توسط شما", "Your imported report")
-            : t("اجرای تازه روی این دستگاه", "New run on this device")}{" "}
+        {origin === "space"
+          ? t("اجرای فضای عمومی", "Hugging Face CPU run")
+          : origin === "sample"
+            ? t("بازپخش اجرای ثبت‌شده روی پردازندهٔ محلی", "Recorded CPU run")
+            : origin === "file"
+              ? t("گزارش واردشده توسط شما", "Your imported report")
+              : t("اجرای تازه روی این دستگاه", "New run on this device")}{" "}
         ·{" "}
         <button
           className="line"
@@ -91,16 +98,102 @@ export function Evolution({ fa }: { fa: boolean }) {
         >
           {t("هزینهٔ اشتباه را بسنجید", "Explore error costs")}
         </button>{" "}
-        · <bdi>{run.model}</bdi> · {num(run.calls)}{" "}
-        {t("فراخوانی", "calls")}
+        · <bdi>{run.model}</bdi> · {num(run.calls)} {t("فراخوانی", "calls")}
       </p>
-      {pages && spaceURL && <section className="labPanel">
-        <h2>{t("آزمایش آنلاین با Qwen","Run Qwen online")}</h2>
-        <p>{t("فقط جریمه به فضای عمومی ارسال می‌شود. پرامپت و نمونه‌ها ثابت‌اند. نتیجه تا ده دقیقه بازاستفاده می‌شود.","Only the penalty goes to the public Space. It uses a fixed prompt and synthetic examples. Results may be reused for ten minutes.")}</p>
-        <label>{t("جریمهٔ ادغام اشتباه","False merge penalty")} <select disabled={busy} value={penalty} onChange={e=>change(+e.target.value)}>{[0,1,2,3].map(x=><option key={x} value={x}>{num(x)}</option>)}</select></label>
-        <button className="line" disabled={busy} onClick={async()=>{working(true);fail(false);try{accept(await hosted(penalty,AbortSignal.timeout(600000)),"space")}catch{fail(true)}finally{working(false)}}}>{busy?t("در حال اجرا…","Running…"):t("اجرای آنلاین","Run online")}</button>
-        {error&&<p role="alert">{t("فضا مشغول است یا در دسترس نیست. گزارش قبلی حفظ شد.","Space busy or unavailable. Previous results retained.")}</p>}
-      </section>}
+      <section className="labPanel presets">
+        <div className="spread">
+          <h2>
+            {t(
+              "جریمهٔ ادغام اشتباه را مقایسه کنید",
+              "Compare false merge penalties",
+            )}
+          </h2>
+          <a className="line" href={colab} target="_blank" rel="noreferrer">
+            {t("اجرای تازه در Colab", "Run in Colab")} ↗
+          </a>
+        </div>
+        <p>
+          {t(
+            "چهار اجرای ثبت‌شده با پرامپت یکسان. ممکن است نتیجه روی دستگاه دیگر تغییر کند. برای اجرای تازه در محیط CPU رایگان، در Colab گزینهٔ Run all را بزنید و نتیجه را پایین صفحه باز کنید.",
+            "Four recorded searches with the same starting prompt. Results can vary across machines. For a fresh run, choose a free CPU in Colab, select Run all, then import the downloaded report below.",
+          )}
+        </p>
+        <div className="evoActions">
+          {[presets[0], presets[1], saved, presets[2]].map((r) => (
+            <button
+              key={r.penalty}
+              className="line"
+              disabled={busy}
+              aria-pressed={origin === "sample" && run.penalty === r.penalty}
+              onClick={() => {
+                accept(r, "sample");
+                change(r.penalty);
+              }}
+            >
+              {t("جریمه", "Penalty")} {num(r.penalty)}
+            </button>
+          ))}
+        </div>
+        <p role="status">
+          {t("جریمهٔ گزارش فعلی", "Current report penalty")} · {num(run.penalty)}
+          　{t("نسخهٔ منتخب", "Selected candidate")} · {num(run.winner + 1)}
+        </p>
+      </section>
+      {pages && spaceURL && (
+        <section className="labPanel">
+          <h2>{t("آزمایش آنلاین با Qwen", "Run Qwen online")}</h2>
+          <p>
+            {t(
+              "فقط جریمه به فضای عمومی ارسال می‌شود. پرامپت و نمونه‌ها ثابت‌اند. نتیجه تا ده دقیقه بازاستفاده می‌شود.",
+              "Only the penalty goes to the public Space. It uses a fixed prompt and synthetic examples. Results may be reused for ten minutes.",
+            )}
+          </p>
+          <label>
+            {t("جریمهٔ ادغام اشتباه", "False merge penalty")}{" "}
+            <select
+              disabled={busy}
+              value={penalty}
+              onChange={(e) => change(+e.target.value)}
+            >
+              {[0, 1, 2, 3].map((x) => (
+                <option key={x} value={x}>
+                  {num(x)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            className="line"
+            disabled={busy}
+            onClick={async () => {
+              working(true);
+              fail(false);
+              try {
+                accept(
+                  await hosted(penalty, AbortSignal.timeout(600000)),
+                  "space",
+                );
+              } catch {
+                fail(true);
+              } finally {
+                working(false);
+              }
+            }}
+          >
+            {busy
+              ? t("در حال اجرا…", "Running…")
+              : t("اجرای آنلاین", "Run online")}
+          </button>
+          {error && (
+            <p role="alert">
+              {t(
+                "فضا مشغول است یا در دسترس نیست. گزارش قبلی حفظ شد.",
+                "Space busy or unavailable. Previous results retained.",
+              )}
+            </p>
+          )}
+        </section>
+      )}
       <div className="evoGrid">
         <section className="labPanel">
           <h2>{t("انتخاب از میان ۵ پرامپت", "Choosing among 5 prompts")}</h2>
@@ -368,10 +461,14 @@ export function Evolution({ fa }: { fa: boolean }) {
           <>
             <p>
               {t(
-                "نسخهٔ عمومی فقط گزارش را نمایش می‌دهد. تنظیمات را بگیرید، فرمان زیر را در نسخهٔ محلی مجهز به Qwen اجرا کنید و فایل نتیجه را باز کنید.",
-                "This public page replays reports. Export settings, run the command in your local Qwen setup and import the result file.",
+                "تنظیمات را دریافت کنید. در Colab گزینهٔ upload_settings را فعال کنید و Run all را بزنید. فقط تنظیمات غیرمحرمانه را به گوگل بدهید. اجرای محلی با فرمان زیر هم ممکن است.",
+                "Export settings, enable upload_settings in Colab and choose Run all. Only upload non-sensitive settings to Google. Alternatively run the command below on a local Qwen setup.",
               )}
             </p>
+            <a href={colab} target="_blank" rel="noreferrer">
+              Google Colab ↗
+            </a>{" "}
+            ·{" "}
             <a
               href="https://github.com/amirhosein3000/modellens#prompt-evolution"
               target="_blank"
@@ -472,3 +569,4 @@ export function Evolution({ fa }: { fa: boolean }) {
     </main>
   );
 }
+

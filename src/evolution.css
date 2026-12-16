@@ -177,3 +177,14 @@
 .risk .evoGrid {
   align-items: center;
 }
+.presets .spread,
+.presets .evoActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.presets button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #102624;
+}

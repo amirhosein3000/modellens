@@ -85,3 +85,11 @@ The Qwen comparison uses [16 synthetic Persian tickets](src/measured.ts), two Qw
 
 The weekly read-only check compares the OpenRouter feed with the immutable snapshot and replays regression tests against saved evidence. A failure prompts review. It never updates prices or runs paid inference.
 
+
+## Run DSPy without local installation
+
+[Open the CPU notebook in Colab](https://colab.research.google.com/github/amirhosein3000/modellens/blob/main/ModelLens.ipynb). Use a free CPU runtime and Run all. No API key is required. Google sign-in and available compute are required. The notebook verifies model and runtime hashes. Export settings from ModelLens and enable upload_settings for a custom prompt. Settings uploaded to Colab are processed in your Google runtime. Keep sensitive data offline. Import settings.result.json under Try your own prompt.
+
+Four precomputed CPU searches are available directly on the site. They use the same synthetic examples, so multiple runs do not constitute independent evidence.
+
+With penalty 2 the [Linux verification run](https://github.com/amirhosein3000/modellens/actions/runs/49870789991) selected candidate 2 (106 calls), while the recorded Windows run selected candidate 4 (104 calls). Runtime and hardware differences may affect selection. The cause has not been isolated.

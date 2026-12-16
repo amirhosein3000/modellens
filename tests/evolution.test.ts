@@ -59,3 +59,11 @@ test("false merge sensitivity replays frozen predictions", () => {
   assert.equal(riskCurve({ ...r, winner: 0 }, 3).tie, null);
   assert.throws(() => riskCurve(r, 0));
 });
+import presets from "../backend/penalties.json" with { type: "json" };
+test("all four penalty reports reproduce with the same baseline", () => {
+  const results = [presets[0], presets[1], data, presets[2]];
+  results.forEach((result, penalty) => {
+    assert.equal(check(result).penalty, penalty);
+    assert.equal(result.candidates[0].prompt, data.candidates[0].prompt);
+  });
+});
