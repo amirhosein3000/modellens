@@ -1,0 +1,17 @@
+[
+  {"id":"z01","left":"iPhone 16، رم 8 گیگ و حافظه 128GB، آکبند","right":"Apple iPhone 16 8GB RAM / 128 GB، رنگ مشکی","expected":"match"},
+  {"id":"z02","left":"Redmi Note 14 شیائومی، 8 رم، 256 حافظه","right":"Xiaomi Redmi Note 14 8GB/256GB، رجیستر شده","expected":"match"},
+  {"id":"z03","left":"گوشی Galaxy A56 سامسونگ رم 12 حافظه 256 گیگ","right":"Samsung Galaxy A56 12GB RAM 256GB storage، رنگ آبی","expected":"match"},
+  {"id":"z04","left":"Pixel 10 گوگل، رم 12GB و حافظه 256GB","right":"Google Pixel 10 12 گیگ RAM، 256 گیگابایت حافظه","expected":"match"},
+  {"id":"z05","left":"POCO X7، حافظه 512 و رم 12 گیگ، نو","right":"پوکو X7 12GB RAM / 512GB، کارکرده تمیز","expected":"match"},
+  {"id":"z06","left":"iPhone 16 گوشی 8/128 گیگ، قیمت مناسب","right":"iPhone 16 Pro 8GB/128GB، تمیز","expected":"different"},
+  {"id":"z07","left":"Redmi Note 14، رم 8 حافظه 256","right":"Redmi Note 14، رم 8 حافظه 128 گیگ","expected":"different"},
+  {"id":"z08","left":"Galaxy A56 سامسونگ 8GB RAM، 256GB","right":"Galaxy A56 Samsung 12GB RAM، 256GB","expected":"different"},
+  {"id":"z09","left":"Pixel 10 گوگل با رم 12 و حافظه 256","right":"کاور و گلس مناسب Pixel 10، پک دو عددی","expected":"different"},
+  {"id":"z10","left":"POCO X7، 8GB رم، 256GB حافظه","right":"POCO X7 Pro، 8/256 گیگ، کارکرده","expected":"different"},
+  {"id":"z11","left":"iPhone 16 اپل، حافظه ۱۲۸ گیگ، رم؟","right":"iPhone 16 128GB، رنگ صورتی","expected":"review"},
+  {"id":"z12","left":"Redmi Note 14 شیائومی، رم 8 گیگ","right":"Xiaomi Redmi Note 14، حافظه 256GB","expected":"review"},
+  {"id":"z13","left":"گوشی سامسونگ Galaxy A56، رم ۱۲","right":"Samsung Galaxy A56 گوشی کارکرده، حافظه 256 گیگ","expected":"review"},
+  {"id":"z14","left":"Pixel 10 گوگل، ظرفیت 256GB","right":"Google Pixel 10، RAM 12GB، رنگ سفید","expected":"review"},
+  {"id":"z15","left":"POCO X7 شیائومی، رم 8GB و حافظه؟","right":"پوکو X7، 8 گیگ رم، حافظه ۲۵۶ گیگ","expected":"review"}
+]

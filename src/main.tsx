@@ -36,6 +36,7 @@ import { sellers } from './sellers'
 import iran from '../backend/iran_offers.json'
 import routes from '../backend/openrouter.json'
 import './lab.css'
+import { Evolution } from './EvolutionLab'
 import { Experiment } from './Experiment'
 import { Arena } from './Arena'
 import { prices, cost, frontier, interpret, initial, matches, digits, type Money } from './engine'
@@ -67,7 +68,9 @@ const write = (key: string, value: string) => {
 }
 function App() {
   const [offers, setOffers] = useState<Offer[]>([...seed, ...(routes as Offer[]), ...(iran as Offer[])])
-  const [experiment, setExperiment] = useState(location.hash === '#evidence')
+  const [experiment, setExperiment] = useState(
+    ['#evolution', '#evidence'].includes(location.hash) ? location.hash : '',
+  )
   const [matching, matchPage] = useState(location.hash === '#matching')
   const [goal, goals] = useState<WorkloadIntent>({})
   const [connected, setConnected] = useState<boolean | null>(
@@ -81,7 +84,7 @@ function App() {
   const providers = [...new Set(offers.map((o) => o.provider))]
   useEffect(() => {
     const change = () => {
-      setExperiment(location.hash === '#evidence')
+      setExperiment(['#evolution', '#evidence'].includes(location.hash) ? location.hash : '')
       matchPage(location.hash === '#matching')
       if (location.hash === '#arena') visit(true)
       setArena(location.hash === '#arena')
@@ -100,9 +103,9 @@ function App() {
     return () => window.removeEventListener('hashchange', change)
   }, [])
   const explore = () => {
-    setExperiment(false)
+    setExperiment('')
     matchPage(false)
-    if (['#arena', '#matching', '#evidence'].includes(location.hash))
+    if (['#arena', '#matching', '#evidence', '#evolution'].includes(location.hash))
       history.pushState(null, '', location.pathname + location.search)
     setArena(false)
   }
@@ -112,7 +115,7 @@ function App() {
       newSession((value) => value + 1)
     }
     show(null)
-    setExperiment(false)
+    setExperiment('')
     matchPage(false)
     visit(true)
     setArena(true)
@@ -626,8 +629,12 @@ function App() {
         </div>
       )}
       {matching && <Matching fa={fa} offers={offers.filter((o) => !legacy(o))} m={m} initial={w} />}
-      {experiment && <Experiment fa={fa} />}
-      <main hidden={arena || matching || experiment}>
+      {experiment === '#evolution' ? (
+        <Evolution fa={fa} />
+      ) : (
+        experiment === '#evidence' && <Experiment fa={fa} />
+      )}
+      <main hidden={arena || matching || !!experiment}>
         <section className="hero">
           <Wave />
           <div className="heroContent">
@@ -673,6 +680,10 @@ function App() {
             <a className="experimentLink" href="#evidence">
               <FlaskConical />
               {t('نتیجهٔ آزمایش واقعی با ۱۸ جفت کالا', 'See the Qwen experiment on 18 product pairs')}
+              {fa ? <ArrowLeft /> : <ArrowRight />}
+            </a>
+            <a className="evoLink" href="#evolution">
+              {t('تکامل پرامپت با DSPy', 'DSPy Prompt Evolution')}
               {fa ? <ArrowLeft /> : <ArrowRight />}
             </a>
           </div>

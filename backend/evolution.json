@@ -1,0 +1,698 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "dspy": "3.5.0",
+  "optimizer": "BootstrapFewShotWithRandomSearch",
+  "penalty": 2,
+  "winner": 3,
+  "candidates": [
+    {
+      "seed": -3,
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.",
+      "demoIds": [],
+      "validation": [
+        {
+          "id": "c01",
+          "output": "review",
+          "inputTokens": 133,
+          "outputTokens": 2,
+          "latencyMs": 511.13
+        },
+        {
+          "id": "c02",
+          "output": "review",
+          "inputTokens": 126,
+          "outputTokens": 2,
+          "latencyMs": 474.32
+        },
+        {
+          "id": "c03",
+          "output": "review",
+          "inputTokens": 121,
+          "outputTokens": 2,
+          "latencyMs": 427.02
+        },
+        {
+          "id": "c04",
+          "output": "review",
+          "inputTokens": 112,
+          "outputTokens": 2,
+          "latencyMs": 422.58
+        },
+        {
+          "id": "c05",
+          "output": "match",
+          "inputTokens": 114,
+          "outputTokens": 2,
+          "latencyMs": 403.24
+        },
+        {
+          "id": "c06",
+          "output": "review",
+          "inputTokens": 111,
+          "outputTokens": 2,
+          "latencyMs": 354.77
+        },
+        {
+          "id": "c07",
+          "output": "review",
+          "inputTokens": 117,
+          "outputTokens": 2,
+          "latencyMs": 388.89
+        },
+        {
+          "id": "c08",
+          "output": "review",
+          "inputTokens": 119,
+          "outputTokens": 2,
+          "latencyMs": 362.95
+        },
+        {
+          "id": "c09",
+          "output": "review",
+          "inputTokens": 110,
+          "outputTokens": 2,
+          "latencyMs": 347.22
+        },
+        {
+          "id": "c10",
+          "output": "review",
+          "inputTokens": 104,
+          "outputTokens": 2,
+          "latencyMs": 354.64
+        },
+        {
+          "id": "c11",
+          "output": "review",
+          "inputTokens": 103,
+          "outputTokens": 2,
+          "latencyMs": 345.54
+        },
+        {
+          "id": "c12",
+          "output": "review",
+          "inputTokens": 96,
+          "outputTokens": 2,
+          "latencyMs": 359.12
+        }
+      ],
+      "points": 3,
+      "test": [
+        {
+          "id": "z01",
+          "output": "match",
+          "inputTokens": 122,
+          "outputTokens": 2,
+          "latencyMs": 385.81
+        },
+        {
+          "id": "z02",
+          "output": "match",
+          "inputTokens": 119,
+          "outputTokens": 2,
+          "latencyMs": 385.65
+        },
+        {
+          "id": "z03",
+          "output": "review",
+          "inputTokens": 125,
+          "outputTokens": 2,
+          "latencyMs": 345.13
+        },
+        {
+          "id": "z04",
+          "output": "match",
+          "inputTokens": 126,
+          "outputTokens": 2,
+          "latencyMs": 375.29
+        },
+        {
+          "id": "z05",
+          "output": "match",
+          "inputTokens": 125,
+          "outputTokens": 2,
+          "latencyMs": 349.76
+        },
+        {
+          "id": "z06",
+          "output": "review",
+          "inputTokens": 114,
+          "outputTokens": 2,
+          "latencyMs": 360.32
+        },
+        {
+          "id": "z07",
+          "output": "review",
+          "inputTokens": 113,
+          "outputTokens": 2,
+          "latencyMs": 382.29
+        },
+        {
+          "id": "z08",
+          "output": "review",
+          "inputTokens": 108,
+          "outputTokens": 2,
+          "latencyMs": 334.73
+        },
+        {
+          "id": "z09",
+          "output": "review",
+          "inputTokens": 115,
+          "outputTokens": 2,
+          "latencyMs": 360.6
+        },
+        {
+          "id": "z10",
+          "output": "review",
+          "inputTokens": 116,
+          "outputTokens": 2,
+          "latencyMs": 319.07
+        },
+        {
+          "id": "z11",
+          "output": "match",
+          "inputTokens": 116,
+          "outputTokens": 2,
+          "latencyMs": 329.62
+        },
+        {
+          "id": "z12",
+          "output": "review",
+          "inputTokens": 109,
+          "outputTokens": 2,
+          "latencyMs": 315.29
+        },
+        {
+          "id": "z13",
+          "output": "review",
+          "inputTokens": 120,
+          "outputTokens": 2,
+          "latencyMs": 369.27
+        },
+        {
+          "id": "z14",
+          "output": "review",
+          "inputTokens": 111,
+          "outputTokens": 2,
+          "latencyMs": 319.35
+        },
+        {
+          "id": "z15",
+          "output": "review",
+          "inputTokens": 124,
+          "outputTokens": 2,
+          "latencyMs": 381.98
+        }
+      ]
+    },
+    {
+      "seed": -2,
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.\n\nTitle A: Samsung Galaxy S23 FE 256GB\nTitle B: Galaxy S23 FE 256GB 8GB RAM\nLabel: review\n\nTitle A: Galaxy S23 FE رم ۸ حافظه نامعلوم\nTitle B: Samsung Galaxy S23 FE 256GB 8GB RAM\nLabel: review",
+      "demoIds": [
+        "d07",
+        "d12"
+      ],
+      "validation": [
+        {
+          "id": "c01",
+          "output": "review",
+          "inputTokens": 212,
+          "outputTokens": 2,
+          "latencyMs": 724.89
+        },
+        {
+          "id": "c02",
+          "output": "review",
+          "inputTokens": 205,
+          "outputTokens": 2,
+          "latencyMs": 691.46
+        },
+        {
+          "id": "c03",
+          "output": "review",
+          "inputTokens": 200,
+          "outputTokens": 2,
+          "latencyMs": 753.08
+        },
+        {
+          "id": "c04",
+          "output": "review",
+          "inputTokens": 191,
+          "outputTokens": 2,
+          "latencyMs": 585.16
+        },
+        {
+          "id": "c05",
+          "output": "review",
+          "inputTokens": 193,
+          "outputTokens": 2,
+          "latencyMs": 640.56
+        },
+        {
+          "id": "c06",
+          "output": "review",
+          "inputTokens": 190,
+          "outputTokens": 2,
+          "latencyMs": 665.93
+        },
+        {
+          "id": "c07",
+          "output": "review",
+          "inputTokens": 196,
+          "outputTokens": 2,
+          "latencyMs": 670.72
+        },
+        {
+          "id": "c08",
+          "output": "review",
+          "inputTokens": 198,
+          "outputTokens": 2,
+          "latencyMs": 640.89
+        },
+        {
+          "id": "c09",
+          "output": "review",
+          "inputTokens": 189,
+          "outputTokens": 2,
+          "latencyMs": 558.13
+        },
+        {
+          "id": "c10",
+          "output": "review",
+          "inputTokens": 183,
+          "outputTokens": 2,
+          "latencyMs": 512.03
+        },
+        {
+          "id": "c11",
+          "output": "review",
+          "inputTokens": 182,
+          "outputTokens": 2,
+          "latencyMs": 493.89
+        },
+        {
+          "id": "c12",
+          "output": "review",
+          "inputTokens": 175,
+          "outputTokens": 2,
+          "latencyMs": 499.55
+        }
+      ],
+      "points": 5
+    },
+    {
+      "seed": -1,
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.\n\nTitle A: Xiaomi Redmi Note 13 Pro\nTitle B: ردمی نوت ۱۳ پرو آبی، مشخصات حافظه نامشخص\nLabel: review\n\nTitle A: Samsung Galaxy S23 FE 256GB\nTitle B: Galaxy S23 FE 256GB 8GB RAM\nLabel: review",
+      "demoIds": [
+        "d03",
+        "d07"
+      ],
+      "validation": [
+        {
+          "id": "c01",
+          "output": "review",
+          "inputTokens": 214,
+          "outputTokens": 2,
+          "latencyMs": 551.05
+        },
+        {
+          "id": "c02",
+          "output": "review",
+          "inputTokens": 207,
+          "outputTokens": 2,
+          "latencyMs": 563.8
+        },
+        {
+          "id": "c03",
+          "output": "review",
+          "inputTokens": 202,
+          "outputTokens": 2,
+          "latencyMs": 587.99
+        },
+        {
+          "id": "c04",
+          "output": "review",
+          "inputTokens": 193,
+          "outputTokens": 2,
+          "latencyMs": 561.73
+        },
+        {
+          "id": "c05",
+          "output": "review",
+          "inputTokens": 195,
+          "outputTokens": 2,
+          "latencyMs": 622.18
+        },
+        {
+          "id": "c06",
+          "output": "review",
+          "inputTokens": 192,
+          "outputTokens": 2,
+          "latencyMs": 523.18
+        },
+        {
+          "id": "c07",
+          "output": "review",
+          "inputTokens": 198,
+          "outputTokens": 2,
+          "latencyMs": 585.76
+        },
+        {
+          "id": "c08",
+          "output": "review",
+          "inputTokens": 200,
+          "outputTokens": 2,
+          "latencyMs": 717.65
+        },
+        {
+          "id": "c09",
+          "output": "review",
+          "inputTokens": 191,
+          "outputTokens": 2,
+          "latencyMs": 526.21
+        },
+        {
+          "id": "c10",
+          "output": "review",
+          "inputTokens": 185,
+          "outputTokens": 2,
+          "latencyMs": 537.07
+        },
+        {
+          "id": "c11",
+          "output": "review",
+          "inputTokens": 184,
+          "outputTokens": 2,
+          "latencyMs": 524.57
+        },
+        {
+          "id": "c12",
+          "output": "review",
+          "inputTokens": 177,
+          "outputTokens": 2,
+          "latencyMs": 485.79
+        }
+      ],
+      "points": 5
+    },
+    {
+      "seed": 0,
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.\n\nTitle A: Galaxy S23 FE 128GB 8GB RAM\nTitle B: Galaxy S23 FE 256GB 8GB RAM\nLabel: different\n\nTitle A: Xiaomi Redmi Note 13 Pro\nTitle B: ردمی نوت ۱۳ پرو آبی، مشخصات حافظه نامشخص\nLabel: review",
+      "demoIds": [
+        "d06",
+        "d03"
+      ],
+      "validation": [
+        {
+          "id": "c01",
+          "output": "review",
+          "inputTokens": 217,
+          "outputTokens": 2,
+          "latencyMs": 572.58
+        },
+        {
+          "id": "c02",
+          "output": "review",
+          "inputTokens": 210,
+          "outputTokens": 2,
+          "latencyMs": 574.99
+        },
+        {
+          "id": "c03",
+          "output": "different",
+          "inputTokens": 205,
+          "outputTokens": 2,
+          "latencyMs": 664.16
+        },
+        {
+          "id": "c04",
+          "output": "review",
+          "inputTokens": 196,
+          "outputTokens": 2,
+          "latencyMs": 560.43
+        },
+        {
+          "id": "c05",
+          "output": "review",
+          "inputTokens": 198,
+          "outputTokens": 2,
+          "latencyMs": 586.34
+        },
+        {
+          "id": "c06",
+          "output": "review",
+          "inputTokens": 195,
+          "outputTokens": 2,
+          "latencyMs": 559.47
+        },
+        {
+          "id": "c07",
+          "output": "review",
+          "inputTokens": 201,
+          "outputTokens": 2,
+          "latencyMs": 567.07
+        },
+        {
+          "id": "c08",
+          "output": "different",
+          "inputTokens": 203,
+          "outputTokens": 2,
+          "latencyMs": 571.18
+        },
+        {
+          "id": "c09",
+          "output": "review",
+          "inputTokens": 194,
+          "outputTokens": 2,
+          "latencyMs": 541.31
+        },
+        {
+          "id": "c10",
+          "output": "review",
+          "inputTokens": 188,
+          "outputTokens": 2,
+          "latencyMs": 564.44
+        },
+        {
+          "id": "c11",
+          "output": "review",
+          "inputTokens": 187,
+          "outputTokens": 2,
+          "latencyMs": 509.4
+        },
+        {
+          "id": "c12",
+          "output": "review",
+          "inputTokens": 180,
+          "outputTokens": 2,
+          "latencyMs": 507.36
+        }
+      ],
+      "points": 6,
+      "test": [
+        {
+          "id": "z01",
+          "output": "review",
+          "inputTokens": 206,
+          "outputTokens": 2,
+          "latencyMs": 561.14
+        },
+        {
+          "id": "z02",
+          "output": "different",
+          "inputTokens": 203,
+          "outputTokens": 2,
+          "latencyMs": 594.02
+        },
+        {
+          "id": "z03",
+          "output": "different",
+          "inputTokens": 209,
+          "outputTokens": 2,
+          "latencyMs": 590.81
+        },
+        {
+          "id": "z04",
+          "output": "different",
+          "inputTokens": 210,
+          "outputTokens": 2,
+          "latencyMs": 598.27
+        },
+        {
+          "id": "z05",
+          "output": "review",
+          "inputTokens": 209,
+          "outputTokens": 2,
+          "latencyMs": 609.89
+        },
+        {
+          "id": "z06",
+          "output": "review",
+          "inputTokens": 198,
+          "outputTokens": 2,
+          "latencyMs": 644.09
+        },
+        {
+          "id": "z07",
+          "output": "review",
+          "inputTokens": 197,
+          "outputTokens": 2,
+          "latencyMs": 606.95
+        },
+        {
+          "id": "z08",
+          "output": "review",
+          "inputTokens": 192,
+          "outputTokens": 2,
+          "latencyMs": 533.87
+        },
+        {
+          "id": "z09",
+          "output": "review",
+          "inputTokens": 199,
+          "outputTokens": 2,
+          "latencyMs": 570.23
+        },
+        {
+          "id": "z10",
+          "output": "review",
+          "inputTokens": 200,
+          "outputTokens": 2,
+          "latencyMs": 592.79
+        },
+        {
+          "id": "z11",
+          "output": "review",
+          "inputTokens": 200,
+          "outputTokens": 2,
+          "latencyMs": 606.53
+        },
+        {
+          "id": "z12",
+          "output": "different",
+          "inputTokens": 193,
+          "outputTokens": 2,
+          "latencyMs": 564.19
+        },
+        {
+          "id": "z13",
+          "output": "review",
+          "inputTokens": 204,
+          "outputTokens": 2,
+          "latencyMs": 573.83
+        },
+        {
+          "id": "z14",
+          "output": "review",
+          "inputTokens": 195,
+          "outputTokens": 2,
+          "latencyMs": 577.06
+        },
+        {
+          "id": "z15",
+          "output": "review",
+          "inputTokens": 208,
+          "outputTokens": 2,
+          "latencyMs": 577.06
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "prompt": "Compare Iranian e-commerce smartphone listings. Return exactly match, different, or review. A match requires explicit identical model, storage, and RAM. Conflicting model, capacity, or an accessory is different. Missing evidence is review. Never infer missing values.\n\nTitle A: Samsung Galaxy S23 FE 256GB 8GB RAM\nTitle B: Samsung Galaxy S series 256GB 8GB RAM\nLabel: review\n\nTitle A: Samsung Galaxy S23 FE 256GB RAM 8GB\nTitle B: سامسونگ S23 FE ۲۵۶ گیگ رم ۸\nLabel: match",
+      "demoIds": [
+        "d08",
+        "d05"
+      ],
+      "validation": [
+        {
+          "id": "c01",
+          "output": "match",
+          "inputTokens": 224,
+          "outputTokens": 2,
+          "latencyMs": 639.41
+        },
+        {
+          "id": "c02",
+          "output": "match",
+          "inputTokens": 217,
+          "outputTokens": 2,
+          "latencyMs": 648.63
+        },
+        {
+          "id": "c03",
+          "output": "review",
+          "inputTokens": 212,
+          "outputTokens": 2,
+          "latencyMs": 577.09
+        },
+        {
+          "id": "c04",
+          "output": "match",
+          "inputTokens": 203,
+          "outputTokens": 2,
+          "latencyMs": 585.36
+        },
+        {
+          "id": "c05",
+          "output": "review",
+          "inputTokens": 205,
+          "outputTokens": 2,
+          "latencyMs": 611.03
+        },
+        {
+          "id": "c06",
+          "output": "review",
+          "inputTokens": 202,
+          "outputTokens": 2,
+          "latencyMs": 571.52
+        },
+        {
+          "id": "c07",
+          "output": "review",
+          "inputTokens": 208,
+          "outputTokens": 2,
+          "latencyMs": 605.68
+        },
+        {
+          "id": "c08",
+          "output": "match",
+          "inputTokens": 210,
+          "outputTokens": 2,
+          "latencyMs": 566.85
+        },
+        {
+          "id": "c09",
+          "output": "review",
+          "inputTokens": 201,
+          "outputTokens": 2,
+          "latencyMs": 588.46
+        },
+        {
+          "id": "c10",
+          "output": "review",
+          "inputTokens": 195,
+          "outputTokens": 2,
+          "latencyMs": 590.64
+        },
+        {
+          "id": "c11",
+          "output": "review",
+          "inputTokens": 194,
+          "outputTokens": 2,
+          "latencyMs": 537.03
+        },
+        {
+          "id": "c12",
+          "output": "match",
+          "inputTokens": 187,
+          "outputTokens": 2,
+          "latencyMs": 522.56
+        }
+      ],
+      "points": -5
+    }
+  ],
+  "calls": 104,
+  "created": "2026-12-16T07:02:26.673904+00:00"
+}

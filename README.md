@@ -54,3 +54,23 @@ The browser demo works without Python. To regenerate prompts use Python with dsp
 ## Attribution
 
 See [third-party notices](public/THIRD-PARTY.txt). Provider names and marks belong to their owners. ModelLens is an independent demonstration. Each listing links to its pricing source.
+
+## Prompt Evolution
+
+[Explore the recorded DSPy search](https://amirhosein3000.github.io/modellens/#evolution). Select trials 1 and 4 to inspect the two added examples. Export the selected prompt or the complete report. The final comparison stays fixed as you browse the candidates.
+
+This is a separate experiment from the 18-pair comparison. DSPy 3.5.0 BootstrapFewShotWithRandomSearch used 12 training pairs to construct five programs. It scored each on 12 separate validation pairs. A correct label earns one point, a false merge loses two, and other mistakes score zero. Equal scores favor the earlier candidate. The model was Qwen2.5-0.5B-Instruct Q4_K_M running locally with three-label constrained decoding. Identical prompt and input pairs reused results within the run.
+
+Trial 4 scored 6 against the baseline's 3 on validation. After freezing the choice, we compared those two prompts on 15 new synthetic pairs. Correct predictions fell from 8 to 4, false merges fell from 1 to 0, and total tokens increased from 1,793 to 3,053. The final score fell from 6 to 4. We kept the baseline for further testing. Neither version is ready for automatic matching.
+
+### Run a custom experiment
+
+GitHub Pages displays recorded results and processes imports in the browser. For local inference, follow the Windows CPU runtime and weight setup above, with Python, httpx and dspy==3.5.0 installed. Open **Try your own prompt**, edit the instructions and choose a false merge penalty from 0 to 3. Export settings and put the downloaded file at the project root. Run this command from that folder.
+
+~~~sh
+python -m backend.evolve --config modellens-settings.json
+~~~
+
+Choose **Import result** on the page and open `modellens-settings.result.json`. Use a new settings filename for subsequent runs to avoid overwriting results. A run uses at most 126 local predictions. The model sees only the instructions, demonstrations and two titles for each prediction. No commercial endpoint or API key is required. Imported reports are checked for consistency, not authenticated. Reusing the 15 published examples for tuning means they no longer provide a fresh test.
+
+To reproduce the published configuration, run `python -m backend.evolve` without arguments. This rewrites backend/evolution.json. Rebuild and rerun tests before publishing changes. Results and timings may vary by runtime and hardware.

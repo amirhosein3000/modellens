@@ -142,6 +142,9 @@ export function Experiment({ fa }: { fa: boolean }) {
           {t('آزمون تطبیق کالا', 'Try product matching')}
           {fa ? <ArrowLeft /> : <ArrowRight />}
         </a>
+        <a href="#evolution" className="evoLink">
+          {t('تکامل پرامپت با DSPy', 'DSPy Prompt Evolution')}
+        </a>
         <a href="#arena">
           {t('ورودی‌های خودتان را در آزمایشگاه بسنجید', 'Evaluate your own cases in Arena')}
         </a>

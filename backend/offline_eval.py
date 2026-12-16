@@ -64,7 +64,7 @@ def evaluate(client):
     (ROOT / "local_evidence.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
 
 
-def main():
+def main(job=evaluate):
     with WEIGHTS.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != HASH:
             raise ValueError("Check Qwen model checksum")
@@ -89,7 +89,7 @@ def main():
                     time.sleep(.25)
                 else:
                     raise RuntimeError("Local model not ready")
-                evaluate(client)
+                return job(client)
         finally:
             if proc.poll() is None:
                 proc.terminate()

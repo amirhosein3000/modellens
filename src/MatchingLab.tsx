@@ -50,6 +50,9 @@ export function Matching({ fa, offers, m, initial }: RoutingProps) {
         <a href="#evidence" className="experimentLink">
           {t('نتایج مدل محلی Qwen', 'Local Qwen results')}
         </a>
+        <a href="#evolution" className="evoLink">
+          {t('تکامل پرامپت با DSPy', 'DSPy Prompt Evolution')}
+        </a>
         <a href="#arena" className="line">
           {t('آزمایشگاه مدل‌ها', 'Model Arena')}
         </a>

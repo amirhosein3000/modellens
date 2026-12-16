@@ -1,0 +1,143 @@
+.evolution .labHead {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.evolution h1 {
+  font-size: clamp(21px, 3vw, 34px);
+  letter-spacing: normal;
+}
+.evolution > p {
+  color: var(--dim);
+  margin-top: 8px;
+}
+.evoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.evoGrid > .labPanel {
+  margin-bottom: 0;
+}
+.evolution .labPanel {
+  overflow-wrap: anywhere;
+}
+.trials {
+  display: grid;
+  gap: 6px;
+}
+.trials button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: start;
+  padding: 9px 13px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--base);
+  gap: 7px;
+}
+.trials button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #102624;
+}
+.trials button small {
+  color: var(--accent);
+  margin-inline-start: 8px;
+}
+.trials i {
+  grid-column: 1/-1;
+  position: relative;
+  height: 5px;
+  background: var(--stroke);
+  border-radius: 5px;
+  direction: ltr;
+}
+.trials i:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 13px;
+  width: 1px;
+  top: -4px;
+  background: var(--dim);
+}
+.trials em {
+  display: block;
+  position: absolute;
+  height: 100%;
+  border-radius: 4px;
+}
+.evolution pre {
+  background: var(--base);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  padding: 14px;
+  font:
+    14px/1.65 'Manrope Variable',
+    'Vazirmatn Variable',
+    sans-serif;
+  max-height: 420px;
+  overflow: auto;
+}
+.evolution mark {
+  background: transparent;
+  color: var(--accent);
+}
+.evolution .exampleDetail {
+  background: var(--base);
+  padding: 16px;
+  border-radius: 10px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.evolution .exampleDetail label,
+.evolution .customRun label {
+  margin: 0 0 10px;
+}
+.evolution .takeaway {
+  margin-top: 18px;
+}
+.evolution .evoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.evolution .customRun select {
+  max-width: 180px;
+}
+.evolution .customRun a,
+.evoLink {
+  color: var(--accent);
+}
+.evolution .customRun [role='alert'] {
+  color: var(--warn);
+}
+.evoLink {
+  display: inline-flex;
+  margin-inline-start: 18px;
+  gap: 6px;
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  .evoGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .evolution .labPanel h2 {
+    font-size: 17px;
+  }
+  .evoLink {
+    margin: 10px;
+  }
+  .evolution .scoreTable > div {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+  .evolution pre {
+    font-size: 13px;
+  }
+  .evolution .exampleDetail {
+    font-size: 14px;
+  }
+}
