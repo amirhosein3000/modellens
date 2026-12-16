@@ -1,63 +1,67 @@
-import { useState, useRef } from 'react'
-import { Download, FlaskConical } from 'lucide-react'
-import saved from '../backend/evolution.json'
-import { check, measures, test, validation, type Run } from './evolution'
-import { format } from './format'
-import { download } from './arenaData'
-import './evolution.css'
+import { Risk } from "./Risk";
+import { useState, useRef } from "react";
+import { Download, FlaskConical } from "lucide-react";
+import saved from "../backend/evolution.json";
+import { check, measures, test, validation, type Run } from "./evolution";
+import { format } from "./format";
+import { download } from "./arenaData";
+import "./evolution.css";
 
-const pages = import.meta.env.MODE === 'pages'
+const pages = import.meta.env.MODE === "pages";
 export function Evolution({ fa }: { fa: boolean }) {
-  const { t, num } = format(fa, { unit: 'USD' })
+  const { t, num } = format(fa, { unit: "USD" });
   const [run, setRun] = useState<Run>(saved),
     [active, view] = useState(saved.winner),
-    [idx, pick] = useState(1)
-  const [origin, source] = useState<'sample' | 'file' | 'local'>('sample')
+    [idx, pick] = useState(1);
+  const [origin, source] = useState<"sample" | "file" | "local">("sample");
   const [baseline, write] = useState(saved.candidates[0].prompt),
-    [penalty, change] = useState(saved.penalty)
+    [penalty, change] = useState(saved.penalty);
   const [busy, working] = useState(false),
-    [error, fail] = useState(false)
-  const file = useRef<HTMLInputElement>(null)
+    [error, fail] = useState(false);
+  const file = useRef<HTMLInputElement>(null);
   const selected = run.candidates[active],
     base = run.candidates[0],
-    winner = run.candidates[run.winner]
-  const m = measures(selected.validation, validation, run.penalty)
-  const stats = [base, winner].map((c) => measures(c.test!, test, run.penalty))
+    winner = run.candidates[run.winner];
+  const m = measures(selected.validation, validation, run.penalty);
+  const stats = [base, winner].map((c) => measures(c.test!, test, run.penalty));
   const label = (x: string) =>
-    x === 'match'
-      ? t('یکسان', 'Match')
-      : x === 'different'
-        ? t('متفاوت', 'Different')
-        : t('بررسی', 'Review')
+    x === "match"
+      ? t("یکسان", "Match")
+      : x === "different"
+        ? t("متفاوت", "Different")
+        : t("بررسی", "Review");
   const names = [
-    t('مبنا', 'Baseline'),
-    t('مثال‌های برچسب‌دار', 'Labeled examples'),
-    t('مثال‌های تأییدشده', 'Bootstrapped'),
-    t('جست‌وجوی تصادفی ۱', 'Random search 1'),
-    t('جست‌وجوی تصادفی ۲', 'Random search 2'),
-  ]
+    t("مبنا", "Baseline"),
+    t("مثال‌های برچسب‌دار", "Labeled examples"),
+    t("مثال‌های تأییدشده", "Bootstrapped"),
+    t("جست‌وجوی تصادفی ۱", "Random search 1"),
+    t("جست‌وجوی تصادفی ۲", "Random search 2"),
+  ];
   function accept(data: Run, kind: typeof origin) {
-    setRun(check(data))
-    source(kind)
-    view(data.winner)
-    pick(1)
-    fail(false)
+    setRun(check(data));
+    source(kind);
+    view(data.winner);
+    pick(1);
+    fail(false);
   }
   async function start() {
-    working(true)
-    fail(false)
+    working(true);
+    fail(false);
     try {
-      const res = await fetch('/api/arena/evolve', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-ModelLens': 'arena-v1' },
+      const res = await fetch("/api/arena/evolve", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-ModelLens": "arena-v1",
+        },
         body: JSON.stringify({ baseline, penalty }),
-      })
-      if (!res.ok) throw Error()
-      accept(await res.json(), 'local')
+      });
+      if (!res.ok) throw Error();
+      accept(await res.json(), "local");
     } catch {
-      fail(true)
+      fail(true);
     } finally {
-      working(false)
+      working(false);
     }
   }
   return (
@@ -65,37 +69,55 @@ export function Evolution({ fa }: { fa: boolean }) {
       <div className="labHead spread">
         <h1>
           <FlaskConical />
-          {t('تکامل پرامپت', 'Prompt Evolution')} · DSPy
+          {t("تکامل پرامپت", "Prompt Evolution")} · DSPy
         </h1>
         <a href="#matching" className="line">
-          {t('تطبیق کالا', 'Product matching')}
+          {t("تطبیق کالا", "Product matching")}
         </a>
       </div>
       <p>
-        {origin === 'sample'
-          ? t('بازپخش اجرای ثبت‌شده روی پردازندهٔ محلی', 'Recorded CPU run')
-          : origin === 'file'
-            ? t('گزارش واردشده توسط شما', 'Your imported report')
-            : t('اجرای تازه روی این دستگاه', 'New run on this device')}{' '}
-        · <bdi>{run.model}</bdi> · {num(run.calls)} {t('فراخوانی محلی', 'local calls')}
+        {origin === "sample"
+          ? t("بازپخش اجرای ثبت‌شده روی پردازندهٔ محلی", "Recorded CPU run")
+          : origin === "file"
+            ? t("گزارش واردشده توسط شما", "Your imported report")
+            : t("اجرای تازه روی این دستگاه", "New run on this device")}{" "}
+        ·{" "}
+        <button
+          className="line"
+          onClick={() =>
+            document.querySelector(".risk")?.scrollIntoView({ block: "center" })
+          }
+        >
+          {t("هزینهٔ اشتباه را بسنجید", "Explore error costs")}
+        </button>{" "}
+        · <bdi>{run.model}</bdi> · {num(run.calls)}{" "}
+        {t("فراخوانی محلی", "local calls")}
       </p>
       <div className="evoGrid">
         <section className="labPanel">
-          <h2>{t('انتخاب از میان ۵ پرامپت', 'Choosing among 5 prompts')}</h2>
+          <h2>{t("انتخاب از میان ۵ پرامپت", "Choosing among 5 prompts")}</h2>
           <p>
             {t(
-              'هر پاسخ درست یک امتیاز دارد. جریمهٔ ادغام اشتباه',
-              'One point per correct label. False merge penalty',
-            )}{' '}
+              "هر پاسخ درست یک امتیاز دارد. جریمهٔ ادغام اشتباه",
+              "One point per correct label. False merge penalty",
+            )}{" "}
             · {num(run.penalty)}
             <br />
-            {t('امتیاز روی ۱۲ جفت اعتبارسنجی محاسبه شده است.', 'Scored on 12 validation pairs.')}
+            {t(
+              "امتیاز روی ۱۲ جفت اعتبارسنجی محاسبه شده است.",
+              "Scored on 12 validation pairs.",
+            )}
           </p>
           <div className="trials">
             {run.candidates.map((c, i) => (
-              <button key={i} aria-pressed={i === active} onClick={() => view(i)}>
+              <button
+                key={i}
+                aria-pressed={i === active}
+                onClick={() => view(i)}
+              >
                 <span>
-                  {num(i + 1)} · {names[i]} {i === run.winner && <small>{t('منتخب', 'Selected')}</small>}
+                  {num(i + 1)} · {names[i]}{" "}
+                  {i === run.winner && <small>{t("منتخب", "Selected")}</small>}
                 </span>
                 <bdi>{num(c.points)}</bdi>
                 <i>
@@ -103,12 +125,16 @@ export function Evolution({ fa }: { fa: boolean }) {
                     style={{
                       width:
                         (Math.abs(c.points) /
-                          Math.max(1, ...run.candidates.map((x) => Math.abs(x.points)))) *
+                          Math.max(
+                            1,
+                            ...run.candidates.map((x) => Math.abs(x.points)),
+                          )) *
                           50 +
-                        '%',
-                      left: c.points >= 0 ? '50%' : undefined,
-                      right: c.points < 0 ? '50%' : undefined,
-                      background: c.points < 0 ? 'var(--warn)' : 'var(--accent)',
+                        "%",
+                      left: c.points >= 0 ? "50%" : undefined,
+                      right: c.points < 0 ? "50%" : undefined,
+                      background:
+                        c.points < 0 ? "var(--warn)" : "var(--accent)",
                     }}
                   />
                 </i>
@@ -119,15 +145,22 @@ export function Evolution({ fa }: { fa: boolean }) {
         <section className="labPanel" aria-live="polite">
           <div className="spread">
             <h2>
-              {t('نسخهٔ', 'Variant')} {num(active + 1)}
+              {t("نسخهٔ", "Variant")} {num(active + 1)}
             </h2>
-            <bdi>{selected.demoIds.join(' · ') || t('بدون مثال', 'Zero-shot')}</bdi>
+            <bdi>
+              {selected.demoIds.join(" · ") || t("بدون مثال", "Zero-shot")}
+            </bdi>
           </div>
           <p>
-            {num(m.correct)} {t('درست', 'correct')} · {num(m.merges)} {t('ادغام اشتباه', 'false merges')}{' '}
-            · {num(m.tokens)} {t('توکن', 'tokens')}
+            {num(m.correct)} {t("درست", "correct")} · {num(m.merges)}{" "}
+            {t("ادغام اشتباه", "false merges")} · {num(m.tokens)}{" "}
+            {t("توکن", "tokens")}
           </p>
-          <pre dir="ltr" tabIndex={0} aria-label={t('متن پرامپت','Prompt text')}>
+          <pre
+            dir="ltr"
+            tabIndex={0}
+            aria-label={t("متن پرامپت", "Prompt text")}
+          >
             {selected.prompt.startsWith(base.prompt) ? (
               <>
                 {base.prompt}
@@ -141,63 +174,71 @@ export function Evolution({ fa }: { fa: boolean }) {
             className="line"
             onClick={() =>
               download(
-                { prompt: selected.prompt, demoIds: selected.demoIds, points: selected.points },
-                'prompt-' + (active + 1),
+                {
+                  prompt: selected.prompt,
+                  demoIds: selected.demoIds,
+                  points: selected.points,
+                },
+                "prompt-" + (active + 1),
               )
             }
           >
             <Download />
-            {t('دریافت این نسخه', 'Export this variant')}
+            {t("دریافت این نسخه", "Export this variant")}
           </button>
         </section>
       </div>
       <section className="labPanel finalTest">
         <div className="spread">
-          <h2>{t('آزمون نهایی روی ۱۵ جفت تازه', 'Final test on 15 fresh pairs')}</h2>
+          <h2>
+            {t("آزمون نهایی روی ۱۵ جفت تازه", "Final test on 15 fresh pairs")}
+          </h2>
           <button
             className="primary"
             onClick={() =>
               download(
                 {
                   prompt: winner.prompt,
-                  metric: 'correct - penalty × false merges',
+                  metric: "correct - penalty × false merges",
                   penalty: run.penalty,
                   seed: winner.seed,
                   demoIds: winner.demoIds,
                 },
-                'selected-prompt',
+                "selected-prompt",
               )
             }
           >
             <Download />
-            {t('دریافت پرامپت منتخب', 'Export selected prompt')}
+            {t("دریافت پرامپت منتخب", "Export selected prompt")}
           </button>
         </div>
         <p>
           {t(
-            'انتخاب نسخه قبل از آزمون نهایی انجام شد. انتخاب ردیف بالا نتیجهٔ این مقایسه را تغییر نمی‌دهد.',
-            'Selection was frozen before this test. Browsing variants above leaves this comparison unchanged.',
+            "انتخاب نسخه قبل از آزمون نهایی انجام شد. انتخاب ردیف بالا نتیجهٔ این مقایسه را تغییر نمی‌دهد.",
+            "Selection was frozen before this test. Browsing variants above leaves this comparison unchanged.",
           )}
         </p>
         <div className="evoGrid">
           <div className="scoreTable">
             <div>
               <span></span>
-              <b>{t('مبنا', 'Baseline')}</b>
+              <b>{t("مبنا", "Baseline")}</b>
               <b>
-                {t('منتخب', 'Selected')} · {num(run.winner + 1)}
+                {t("منتخب", "Selected")} · {num(run.winner + 1)}
               </b>
             </div>
-            {(['correct', 'merges', 'reviews', 'tokens', 'points'] as const).map((key, i) => (
+            {(
+              ["correct", "merges", "reviews", "tokens", "points"] as const
+            ).map((key, i) => (
               <div key={key}>
                 <span>
                   {
                     [
-                      t('پاسخ درست', 'Correct'),
-                      t('ادغام اشتباه', 'False merges'),
-                      t('نیاز به بررسی', 'For review'),
-                      t('کل توکن‌ها', 'Total tokens'),
-                      t('امتیاز', 'Score'),
+                      t("پاسخ درست", "Correct"),
+                      t("ادغام اشتباه", "False merges"),
+                      t("نیاز به بررسی", "For review"),
+                      t("کل توکن‌ها", "Total tokens"),
+                      t("امتیاز", "Score"),
                     ][i]
                   }
                 </span>
@@ -209,7 +250,7 @@ export function Evolution({ fa }: { fa: boolean }) {
           </div>
           <div className="exampleDetail">
             <label>
-              {t('مقایسهٔ پاسخ‌ها', 'Inspect predictions')}
+              {t("مقایسهٔ پاسخ‌ها", "Inspect predictions")}
               <select value={idx} onChange={(e) => pick(+e.target.value)}>
                 {test.map((row, i) => (
                   <option value={i} key={row.id}>
@@ -221,25 +262,28 @@ export function Evolution({ fa }: { fa: boolean }) {
             <div dir="auto">{test[idx].left}</div>
             <div dir="auto">{test[idx].right}</div>
             <p>
-              {t('مرجع', 'Reference')} · {label(test[idx].expected)}
+              {t("مرجع", "Reference")} · {label(test[idx].expected)}
             </p>
             <div>
-              {t('مبنا', 'Baseline')} · {label(base.test![idx].output)}　{t('منتخب', 'Selected')} ·{' '}
-              {label(winner.test![idx].output)}
+              {t("مبنا", "Baseline")} · {label(base.test![idx].output)}　
+              {t("منتخب", "Selected")} · {label(winner.test![idx].output)}
             </div>
           </div>
         </div>
         <div className="takeaway">
           {stats[1].points < stats[0].points
             ? t(
-                'امتیاز نسخهٔ منتخب در آزمون نهایی کمتر شد. فعلاً مبنا را حفظ می‌کنیم.',
-                'The selected prompt scored lower on the final test. Keep the baseline for now.',
+                "امتیاز نسخهٔ منتخب در آزمون نهایی کمتر شد. فعلاً مبنا را حفظ می‌کنیم.",
+                "The selected prompt scored lower on the final test. Keep the baseline for now.",
               )
             : stats[1].points === stats[0].points
-              ? t('در آزمون نهایی امتیاز دو نسخه برابر است.', 'The final scores are tied.')
+              ? t(
+                  "در آزمون نهایی امتیاز دو نسخه برابر است.",
+                  "The final scores are tied.",
+                )
               : t(
-                  'نسخهٔ منتخب روی این نمونه‌ها امتیاز بالاتری گرفت. پیش از استفاده روی داده‌های واقعی بررسی کنید.',
-                  'The selected prompt scored higher on this sample. Verify on real data before deployment.',
+                  "نسخهٔ منتخب روی این نمونه‌ها امتیاز بالاتری گرفت. پیش از استفاده روی داده‌های واقعی بررسی کنید.",
+                  "The selected prompt scored higher on this sample. Verify on real data before deployment.",
                 )}
         </div>
         <p>
@@ -249,28 +293,46 @@ export function Evolution({ fa }: { fa: boolean }) {
         </p>
         <p>
           {t(
-            '۱۲ جفت آموزشی، ۱۲ جفت اعتبارسنجی و ۱۵ جفت آزمون، همگی ساختگی‌اند. در تساوی، نسخهٔ زودتر انتخاب می‌شود. اجرای دوباره روی همین آزمون، شواهد مستقل جدیدی نمی‌سازد.',
-            '12 training, 12 validation and 15 test pairs, all synthetic. Earlier trials win ties. Reusing the test set does not provide new independent evidence.',
+            "۱۲ جفت آموزشی، ۱۲ جفت اعتبارسنجی و ۱۵ جفت آزمون، همگی ساختگی‌اند. در تساوی، نسخهٔ زودتر انتخاب می‌شود. اجرای دوباره روی همین آزمون، شواهد مستقل جدیدی نمی‌سازد.",
+            "12 training, 12 validation and 15 test pairs, all synthetic. Earlier trials win ties. Reusing the test set does not provide new independent evidence.",
           )}
         </p>
         <button
           className="line"
-          onClick={() => download({ ...run, validationCases: validation, testCases: test }, 'evolution')}
+          onClick={() =>
+            download(
+              { ...run, validationCases: validation, testCases: test },
+              "evolution",
+            )
+          }
         >
           <Download />
-          {t('دریافت نتایج کامل', 'Export full results')}
+          {t("دریافت نتایج کامل", "Export full results")}
         </button>
       </section>
+      <Risk
+        key={JSON.stringify([run.created, run.penalty])}
+        run={run}
+        fa={fa}
+        inspect={(i) => {
+          pick(i);
+          const el = document.querySelector<HTMLSelectElement>(
+            ".exampleDetail select",
+          );
+          el?.focus({ preventScroll: true });
+          el?.scrollIntoView({ block: "center" });
+        }}
+      />
       <section className="labPanel customRun">
-        <h2>{t('آزمایش با پرامپت شما', 'Try your own prompt')}</h2>
+        <h2>{t("آزمایش با پرامپت شما", "Try your own prompt")}</h2>
         <p>
           {t(
-            'خروجی به سه برچسب match، different و review محدود است. امتیاز سایر خطاها صفر است.',
-            'Outputs are constrained to match, different and review. Other errors score zero.',
+            "خروجی به سه برچسب match، different و review محدود است. امتیاز سایر خطاها صفر است.",
+            "Outputs are constrained to match, different and review. Other errors score zero.",
           )}
         </p>
         <label>
-          {t('پرامپت مبنا', 'Baseline prompt')}
+          {t("پرامپت مبنا", "Baseline prompt")}
           <textarea
             dir="auto"
             rows={4}
@@ -281,8 +343,12 @@ export function Evolution({ fa }: { fa: boolean }) {
           />
         </label>
         <label>
-          {t('جریمهٔ هر ادغام اشتباه', 'Penalty per false merge')}
-          <select value={penalty} disabled={busy} onChange={(e) => change(+e.target.value)}>
+          {t("جریمهٔ هر ادغام اشتباه", "Penalty per false merge")}
+          <select
+            value={penalty}
+            disabled={busy}
+            onChange={(e) => change(+e.target.value)}
+          >
             {[0, 1, 2, 3].map((n) => (
               <option key={n} value={n}>
                 {num(n)}
@@ -294,8 +360,8 @@ export function Evolution({ fa }: { fa: boolean }) {
           <>
             <p>
               {t(
-                'نسخهٔ عمومی فقط گزارش را نمایش می‌دهد. تنظیمات را بگیرید، فرمان زیر را در نسخهٔ محلی مجهز به Qwen اجرا کنید و فایل نتیجه را باز کنید.',
-                'This public page replays reports. Export settings, run the command in your local Qwen setup and import the result file.',
+                "نسخهٔ عمومی فقط گزارش را نمایش می‌دهد. تنظیمات را بگیرید، فرمان زیر را در نسخهٔ محلی مجهز به Qwen اجرا کنید و فایل نتیجه را باز کنید.",
+                "This public page replays reports. Export settings, run the command in your local Qwen setup and import the result file.",
               )}
             </p>
             <a
@@ -303,50 +369,62 @@ export function Evolution({ fa }: { fa: boolean }) {
               target="_blank"
               rel="noreferrer"
             >
-              {t('راهنمای اجرای محلی', 'Local setup guide')}
+              {t("راهنمای اجرای محلی", "Local setup guide")}
             </a>
-            <pre dir="ltr">python -m backend.evolve --config modellens-settings.json</pre>
+            <pre dir="ltr">
+              python -m backend.evolve --config modellens-settings.json
+            </pre>
           </>
         ) : (
           <p>
             {t(
-              'اجرای محلی به DSPy و Qwen و فعال بودن ML_LOCAL_DSPY نیاز دارد. حداکثر ۱۲۶ پیش‌بینی روی پردازنده انجام می‌شود.',
-              'Requires DSPy, Qwen and ML_LOCAL_DSPY enabled. Up to 126 CPU predictions.',
+              "اجرای محلی به DSPy و Qwen و فعال بودن ML_LOCAL_DSPY نیاز دارد. حداکثر ۱۲۶ پیش‌بینی روی پردازنده انجام می‌شود.",
+              "Requires DSPy, Qwen and ML_LOCAL_DSPY enabled. Up to 126 CPU predictions.",
             )}
           </p>
         )}
         <div className="evoActions">
           {!pages && (
-            <button className="primary" disabled={!baseline.trim() || busy} onClick={start}>
-              {busy ? t('در حال اجرا…', 'Running…') : t('اجرای محلی DSPy', 'Run DSPy locally')}
+            <button
+              className="primary"
+              disabled={!baseline.trim() || busy}
+              onClick={start}
+            >
+              {busy
+                ? t("در حال اجرا…", "Running…")
+                : t("اجرای محلی DSPy", "Run DSPy locally")}
             </button>
           )}
           <button
             className="line"
             disabled={!baseline.trim() || busy}
-            onClick={() => download({ baseline, penalty }, 'settings')}
+            onClick={() => download({ baseline, penalty }, "settings")}
           >
-            {t('دریافت تنظیمات', 'Export settings')}
+            {t("دریافت تنظیمات", "Export settings")}
           </button>
-          <button className="line" disabled={busy} onClick={() => file.current?.click()}>
-            {t('باز کردن نتیجه', 'Import result')}
+          <button
+            className="line"
+            disabled={busy}
+            onClick={() => file.current?.click()}
+          >
+            {t("باز کردن نتیجه", "Import result")}
           </button>
           <input
             hidden
-            style={{display:'none'}}
-            aria-label={t('فایل نتیجهٔ آزمایش','Experiment report file')}
+            style={{ display: "none" }}
+            aria-label={t("فایل نتیجهٔ آزمایش", "Experiment report file")}
             ref={file}
             type="file"
             accept=".json"
             onChange={async (e) => {
-              const f = e.target.files?.[0]
-              e.target.value = ''
-              if (!f) return
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (!f) return;
               try {
-                if (f.size > 262144) throw Error()
-                accept(JSON.parse(await f.text()), 'file')
+                if (f.size > 262144) throw Error();
+                accept(JSON.parse(await f.text()), "file");
               } catch {
-                fail(true)
+                fail(true);
               }
             }}
           />
@@ -354,29 +432,35 @@ export function Evolution({ fa }: { fa: boolean }) {
             className="line"
             disabled={busy}
             onClick={() => {
-              accept(saved, 'sample')
-              write(saved.candidates[0].prompt)
-              change(saved.penalty)
+              accept(saved, "sample");
+              write(saved.candidates[0].prompt);
+              change(saved.penalty);
             }}
           >
-            {t('بازنشانی', 'Reset')}
+            {t("بازنشانی", "Reset")}
           </button>
         </div>
         {error && (
           <p role="alert">
             {t(
-              'فایل گزارش یا تنظیمات اجرای محلی را بررسی کنید.',
-              'Check the report file or your local runtime settings.',
+              "فایل گزارش یا تنظیمات اجرای محلی را بررسی کنید.",
+              "Check the report file or your local runtime settings.",
             )}
           </p>
         )}
         <p role="status">
           {busy
-            ? t('اجرا ممکن است چند دقیقه طول بکشد.', 'This can take a few minutes.')
-            : origin !== 'sample' &&
-              t('گزارش جدید بالای صفحه آماده است.', 'New results are ready above.')}
+            ? t(
+                "اجرا ممکن است چند دقیقه طول بکشد.",
+                "This can take a few minutes.",
+              )
+            : origin !== "sample" &&
+              t(
+                "گزارش جدید بالای صفحه آماده است.",
+                "New results are ready above.",
+              )}
         </p>
       </section>
     </main>
-  )
+  );
 }

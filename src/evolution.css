@@ -35,7 +35,7 @@
   background: var(--base);
   gap: 7px;
 }
-.trials button[aria-pressed='true'] {
+.trials button[aria-pressed="true"] {
   border-color: var(--accent);
   background: #102624;
 }
@@ -52,7 +52,7 @@
   direction: ltr;
 }
 .trials i:after {
-  content: '';
+  content: "";
   position: absolute;
   left: 50%;
   height: 13px;
@@ -73,8 +73,8 @@
   border-radius: 10px;
   padding: 14px;
   font:
-    14px/1.65 'Manrope Variable',
-    'Vazirmatn Variable',
+    14px/1.65 "Manrope Variable",
+    "Vazirmatn Variable",
     sans-serif;
   max-height: 420px;
   overflow: auto;
@@ -111,7 +111,7 @@
 .evoLink {
   color: var(--accent);
 }
-.evolution .customRun [role='alert'] {
+.evolution .customRun [role="alert"] {
   color: var(--warn);
 }
 .evoLink {
@@ -140,4 +140,40 @@
   .evolution .exampleDetail {
     font-size: 14px;
   }
+}
+.risk input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  accent-color: #5de7ca;
+  cursor: pointer;
+}
+.risk .weights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.risk .weights [aria-pressed="true"] {
+  border-color: #5de7ca;
+  color: #5de7ca;
+}
+.risk .track {
+  display: flex;
+  background: #27303a;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 10px;
+  margin: 6px 0 15px;
+}
+.risk .track i {
+  background: #a1aebd;
+}
+.risk .track i + i {
+  background: #ffbe7b;
+}
+.risk .loss strong {
+  color: #ffbe7b;
+}
+.risk .evoGrid {
+  align-items: center;
 }
