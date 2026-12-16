@@ -1,0 +1,59 @@
+.playActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.play .playActions [aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.play label {
+  display: block;
+  margin-block: 12px;
+}
+.play input:not([type='checkbox']) {
+  width: 100%;
+  margin-top: 5px;
+  accent-color: var(--accent);
+}
+.play input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.play .costTrack {
+  grid-column: 1/-1;
+  background: var(--stroke);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.play .costTrack span {
+  display: block;
+  height: 5px;
+  background: var(--accent);
+}
+.play .trials {
+  max-height: 400px;
+  overflow: auto;
+  padding: 4px;
+}
+.play .trials button {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.play .evoGrid {
+  margin-bottom: 20px;
+  gap: 18px;
+}
+.play [role='alert'] {
+  color: var(--warn);
+}
+.play .labPanel p {
+  line-height: 1.75;
+}
+.play .playActions > * {
+  max-width: 100%;
+}
+.play .labPanel .line {
+  white-space: normal;
+}

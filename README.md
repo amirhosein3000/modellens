@@ -74,3 +74,14 @@ python -m backend.evolve --config modellens-settings.json
 Choose **Import result** on the page and open `modellens-settings.result.json`. Use a new settings filename for subsequent runs to avoid overwriting results. A run uses at most 126 local predictions. The model sees only the instructions, demonstrations and two titles for each prediction. No commercial endpoint or API key is required. Imported reports are checked for consistency, not authenticated. Reusing the 15 published examples for tuning means they no longer provide a fresh test.
 
 To reproduce the published configuration, run `python -m backend.evolve` without arguments. This rewrites backend/evolution.json. Rebuild and rerun tests before publishing changes. Results and timings may vary by runtime and hardware.
+
+## Dataset playground
+
+[Open the playground](https://amirhosein3000.github.io/modellens/#playground). Try 75%, 90% and 95% minimum accuracy to see the recommended route change. Sample prices and responses are illustrative. Monthly spend scales each supplied per-1,000 rate by call volume, including fallback calls on blank answers only. Unknown prices are excluded from cost ranking. Exported Python implements this routing policy with a caller-provided prediction function. It contains model names only.
+
+CSV format is UTF-8 with input,expected followed by up to eight named prediction columns. Files stay in memory. A two-column dataset runs a leave-one-out nearest-neighbour label baseline using Jaccard overlap on the first 100 words. Ties use file order and zero overlap abstains. The Wilson intervals assume independent trials and are descriptive for these small samples. Recheck on independent data after choosing a route.
+
+The Qwen comparison uses [16 synthetic Persian tickets](src/measured.ts), two Qwen2.5 Instruct Q4_K_M models, greedy constrained labels and local llama.cpp CPU inference. [Reproduction guide](benchmark-csv.md). No training or prompt tuning on those tickets. Model prices were left unknown.
+
+The weekly read-only check compares the OpenRouter feed with the immutable snapshot and replays regression tests against saved evidence. A failure prompts review. It never updates prices or runs paid inference.
+

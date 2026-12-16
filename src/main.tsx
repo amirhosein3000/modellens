@@ -1,3 +1,4 @@
+import {Playground} from './Playground'
 import { useState, useEffect, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -69,7 +70,7 @@ const write = (key: string, value: string) => {
 function App() {
   const [offers, setOffers] = useState<Offer[]>([...seed, ...(routes as Offer[]), ...(iran as Offer[])])
   const [experiment, setExperiment] = useState(
-    ['#evolution', '#evidence'].includes(location.hash) ? location.hash : '',
+    ['#playground', '#evolution', '#evidence'].includes(location.hash) ? location.hash : '',
   )
   const [matching, matchPage] = useState(location.hash === '#matching')
   const [goal, goals] = useState<WorkloadIntent>({})
@@ -84,7 +85,7 @@ function App() {
   const providers = [...new Set(offers.map((o) => o.provider))]
   useEffect(() => {
     const change = () => {
-      setExperiment(['#evolution', '#evidence'].includes(location.hash) ? location.hash : '')
+      setExperiment(['#playground', '#evolution', '#evidence'].includes(location.hash) ? location.hash : '')
       matchPage(location.hash === '#matching')
       if (location.hash === '#arena') visit(true)
       setArena(location.hash === '#arena')
@@ -105,7 +106,7 @@ function App() {
   const explore = () => {
     setExperiment('')
     matchPage(false)
-    if (['#arena', '#matching', '#evidence', '#evolution'].includes(location.hash))
+    if (['#arena', '#matching', '#playground', '#evidence', '#evolution'].includes(location.hash))
       history.pushState(null, '', location.pathname + location.search)
     setArena(false)
   }
@@ -629,6 +630,7 @@ function App() {
         </div>
       )}
       {matching && <Matching fa={fa} offers={offers.filter((o) => !legacy(o))} m={m} initial={w} />}
+      {experiment === '#playground' && <Playground fa={fa} />}
       {experiment === '#evolution' ? (
         <Evolution fa={fa} />
       ) : (
@@ -682,6 +684,7 @@ function App() {
               {t('نتیجهٔ آزمایش واقعی با ۱۸ جفت کالا', 'See the Qwen experiment on 18 product pairs')}
               {fa ? <ArrowLeft /> : <ArrowRight />}
             </a>
+            <a className="evoLink" href="#playground">{t('آزمایش با دادهٔ شما','Dataset playground')}{fa ? <ArrowLeft /> : <ArrowRight />}</a>
             <a className="evoLink" href="#evolution">
               {t('تکامل پرامپت با DSPy', 'DSPy Prompt Evolution')}
               {fa ? <ArrowLeft /> : <ArrowRight />}
@@ -1149,3 +1152,4 @@ function App() {
   )
 }
 createRoot(document.getElementById('root')!).render(<App />)
+

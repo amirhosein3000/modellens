@@ -1,3 +1,4 @@
+import {spaceURL, hosted} from './hosted'
 import { Risk } from "./Risk";
 import { useState, useRef } from "react";
 import { Download, FlaskConical } from "lucide-react";
@@ -13,7 +14,7 @@ export function Evolution({ fa }: { fa: boolean }) {
   const [run, setRun] = useState<Run>(saved),
     [active, view] = useState(saved.winner),
     [idx, pick] = useState(1);
-  const [origin, source] = useState<"sample" | "file" | "local">("sample");
+  const [origin, source] = useState<"sample" | "file" | "local" | "space">("sample");
   const [baseline, write] = useState(saved.candidates[0].prompt),
     [penalty, change] = useState(saved.penalty);
   const [busy, working] = useState(false),
@@ -76,7 +77,7 @@ export function Evolution({ fa }: { fa: boolean }) {
         </a>
       </div>
       <p>
-        {origin === "sample"
+        {origin === "space" ? t("اجرای فضای عمومی","Hugging Face CPU run") : origin === "sample"
           ? t("بازپخش اجرای ثبت‌شده روی پردازندهٔ محلی", "Recorded CPU run")
           : origin === "file"
             ? t("گزارش واردشده توسط شما", "Your imported report")
@@ -91,8 +92,15 @@ export function Evolution({ fa }: { fa: boolean }) {
           {t("هزینهٔ اشتباه را بسنجید", "Explore error costs")}
         </button>{" "}
         · <bdi>{run.model}</bdi> · {num(run.calls)}{" "}
-        {t("فراخوانی محلی", "local calls")}
+        {t("فراخوانی", "calls")}
       </p>
+      {pages && spaceURL && <section className="labPanel">
+        <h2>{t("آزمایش آنلاین با Qwen","Run Qwen online")}</h2>
+        <p>{t("فقط جریمه به فضای عمومی ارسال می‌شود. پرامپت و نمونه‌ها ثابت‌اند. نتیجه تا ده دقیقه بازاستفاده می‌شود.","Only the penalty goes to the public Space. It uses a fixed prompt and synthetic examples. Results may be reused for ten minutes.")}</p>
+        <label>{t("جریمهٔ ادغام اشتباه","False merge penalty")} <select disabled={busy} value={penalty} onChange={e=>change(+e.target.value)}>{[0,1,2,3].map(x=><option key={x} value={x}>{num(x)}</option>)}</select></label>
+        <button className="line" disabled={busy} onClick={async()=>{working(true);fail(false);try{accept(await hosted(penalty,AbortSignal.timeout(600000)),"space")}catch{fail(true)}finally{working(false)}}}>{busy?t("در حال اجرا…","Running…"):t("اجرای آنلاین","Run online")}</button>
+        {error&&<p role="alert">{t("فضا مشغول است یا در دسترس نیست. گزارش قبلی حفظ شد.","Space busy or unavailable. Previous results retained.")}</p>}
+      </section>}
       <div className="evoGrid">
         <section className="labPanel">
           <h2>{t("انتخاب از میان ۵ پرامپت", "Choosing among 5 prompts")}</h2>
