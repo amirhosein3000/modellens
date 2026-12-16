@@ -1,0 +1,24 @@
+name: Verify CPU notebook
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ModelLens.ipynb']
+permissions:
+  contents: read
+jobs:
+  notebook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run default cells on Linux CPU
+        run: |
+          python - <<'PY'
+          import json
+          for cell in json.load(open("ModelLens.ipynb"))["cells"]:
+              if cell["cell_type"]=="code":
+                  exec("".join(cell["source"]))
+          PY
